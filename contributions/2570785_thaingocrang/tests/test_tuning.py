@@ -34,7 +34,8 @@ def test_mad_to_sigma_constant():
 
 def test_sigma_floor_positive_and_scaled():
     assert sigma_floor(np.zeros(5)) == 1e-12
-    assert sigma_floor(np.full(5, 1e6)) == pytest.approx(1e-3)
+    # Sàn theo độ phân giải float64 (100 eps |y|), không theo 1e-9|y| (sửa 09/12/2026, BUG_SIGMA_FLOOR).
+    assert sigma_floor(np.full(5, 1e6)) == pytest.approx(100 * np.finfo(float).eps * 1e6)
     assert sigma_floor(np.array([0.0, 1.0, 2.0, 3.0])) > 0
 
 

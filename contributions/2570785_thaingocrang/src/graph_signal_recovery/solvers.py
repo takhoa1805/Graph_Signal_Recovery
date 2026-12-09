@@ -126,7 +126,9 @@ def solve_huber(y, R, lam: float, delta: float, *, tol: float = 1e-12, max_iter:
     delta = _check_param(delta, "delta", positive=True)
 
     def J(x):
-        return float(huber(x - y, delta).sum() + 0.5 * lam * x @ R @ x)
+        # Dạng toàn phương tính qua phổ đã cắt phần âm (như FISTA) nên J >= 0: một trị riêng
+        # -1e-15 do làm tròn không thể làm J giảm theo hướng phân kỳ |x| -> 1e16.
+        return float(huber(x - y, delta).sum() + 0.5 * lam * np.sum(d_psd * (U.T @ x) ** 2))
 
     def kkt(x):
         return float(np.abs(huber_grad(x - y, delta) + lam * (R @ x)).max())
@@ -141,6 +143,7 @@ def solve_huber(y, R, lam: float, delta: float, *, tol: float = 1e-12, max_iter:
     else:
         d, U = spectral
     d = np.maximum(d, 0.0)
+    d_psd = d
     filt = 1.0 / (1.0 + lam * d)
 
     def x_of(v):
@@ -152,9 +155,13 @@ def solve_huber(y, R, lam: float, delta: float, *, tol: float = 1e-12, max_iter:
     # không nới lỏng chứng nhận.
     base = 1e-9 * max(min(delta, _spread(y)), 1e-300)
 
+    # Thang |x| cho sai số làm tròn bị chặn theo vùng dữ liệu: nghiệm Huber không vượt xa
+    # khoảng của y, nên x phân kỳ không được tự nới ngưỡng chứng nhận.
+    x_cap = 10.0 * (float(np.abs(y).max()) + delta)
+
     def tol_of(x):
         inl = np.abs(x - y) <= delta
-        return base + _round_tol(lam * norm_R, x, y[inl])
+        return base + _round_tol(lam * norm_R, np.clip(x, -x_cap, x_cap), y[inl])
 
     ref = max(_spread(y), delta)
     s = np.zeros(n)
@@ -215,7 +222,8 @@ def solve_huber(y, R, lam: float, delta: float, *, tol: float = 1e-12, max_iter:
     weights = np.where(np.abs(r) <= delta, 1.0, delta / np.maximum(np.abs(r), 1e-300))
     return x, dict(solver="FISTA+MM+active-set Newton", iterations=it + newton + mm, fista_iterations=it,
                    newton_steps=newton, mm_steps=mm, kkt=res, kkt_tol=float(tol_of(x)),
-                   converged=bool(np.isfinite(x).all() and res <= tol_of(x)),
+                   converged=bool(np.isfinite(x).all() and res <= tol_of(x)
+                                  and cur_J >= -_round_tol(lam * norm_R, x) * float(np.abs(x).sum())),
                    s=soft_threshold(y - x, delta), weights=weights)
 
 
@@ -270,8 +278,31 @@ def solve_l1_laplacian(y, L, lam: float, *, max_iter: int = 50000):
     if not np.allclose(L @ np.ones(n), 0.0, atol=1e-10 * max(1.0, float(np.abs(L).max()))):
         raise ValueError("L phải là Laplacian (L·1 = 0)")
     c = float(np.median(y))
-    a = _spread(y)
-    if a == 0.0:                    # y hằng: L y = 0 nên x = y thỏa KKT
+    spread = _spread(y)
+    if spread == 0.0:               # y hằng: L y = 0 nên x = y thỏa KKT
+        return y.copy(), dict(solver="identity", iterations=0, kkt=0.0, converged=True)
+    # Fidelity L1 chỉ phụ thuộc dấu x_k - y_k. Nếu kéo y_k cực lớn về c ± T mà nghiệm vẫn nằm
+    # chặt trong (c - T, c + T) thì dấu phần dư không đổi, nên nghiệm đó cũng tối ưu cho y gốc.
+    # Nhờ vậy thang chuẩn hóa và ngưỡng dừng không bị một outlier 1e9–1e12 nới ra.
+    robust = 1.4826 * float(np.median(np.abs(y - c)))
+    T = 50.0 * robust if robust > 0 else spread
+    while True:
+        T = min(T, spread)
+        yc = np.clip(y, c - T, c + T)
+        x, info = _solve_l1_scaled(yc, L, lam, c, max_iter)
+        clipped = np.abs(y - c) > T
+        if T >= spread or (info["converged"] and np.all(np.abs(x[clipped] - c) < T * (1.0 - 1e-6))):
+            break
+        T *= 10.0
+    info["clip_radius"] = float(T)
+    return x, info
+
+
+def _solve_l1_scaled(y, L, lam: float, c: float, max_iter: int):
+    """Lõi M2 trên dữ liệu chuẩn hóa u = (x - c)/a, a = max|y - c|: M2(y, lam) = c + a*M2(u_y, lam*a)."""
+    n = y.size
+    a = float(np.abs(y - c).max())
+    if a == 0.0:
         return y.copy(), dict(solver="identity", iterations=0, kkt=0.0, converged=True)
     yt, lt = (y - c) / a, lam * a
     I = np.eye(n)

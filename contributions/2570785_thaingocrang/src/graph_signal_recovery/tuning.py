@@ -27,8 +27,10 @@ def mad(v) -> float:
 
 def sigma_floor(y) -> float:
     y = np.asarray(y, dtype=float)
-    # Thang mức dữ liệu dùng trung vị |y| (bền với outlier), không dùng max|y|.
-    return max(1e-6 * MAD_TO_SIGMA * mad(y), 1e-9 * float(np.median(np.abs(y))) if y.size else 0.0, 1e-12)
+    # Sàn theo độ trải (bất biến tịnh tiến) và theo độ phân giải float64 của y (100 eps |y|),
+    # không theo mức tuyệt đối 1e-9|y|: offset lớn không được đẩy sàn vượt nhiễu thật.
+    level = 100.0 * np.finfo(float).eps * float(np.median(np.abs(y))) if y.size else 0.0
+    return max(1e-6 * MAD_TO_SIGMA * mad(y), level, 1e-12)
 
 
 def estimate_sigma(y, ops: GraphOperators, lam_pilot: float = 2.0, rounds: int = 4) -> float:

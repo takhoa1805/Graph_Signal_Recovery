@@ -64,6 +64,8 @@ def trend_projected_laplacian(L: np.ndarray, positions: np.ndarray | None, rtol:
     LPV = L @ P @ V
     K = L - LPV @ LPV.T
     K = 0.5 * (K + K.T)
+    # Ghi chú: phép trừ có thể để lại trị riêng âm cỡ -1e-15. Không dựng lại K từ phổ vì sẽ phá
+    # K·1 = 0 chính xác (cần cho bất biến tịnh tiến); solve_huber tự xử lý phần âm này.
     return K, int(keep.sum())
 
 

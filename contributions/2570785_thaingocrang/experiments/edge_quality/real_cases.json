@@ -1,0 +1,68 @@
+{
+ "cases": 100,
+ "models": {
+  "RAW": {
+   "converged": 100,
+   "rms_adjust_mean": 0.0,
+   "rms_adjust_max": 0.0
+  },
+  "M1": {
+   "converged": 100,
+   "rms_adjust_mean": 0.5797017321986117,
+   "rms_adjust_max": 0.9753346240592405
+  },
+  "M1_uniform": {
+   "converged": 100,
+   "rms_adjust_mean": 0.6274508247893309,
+   "rms_adjust_max": 1.0176096012255915
+  },
+  "M2": {
+   "converged": 100,
+   "rms_adjust_mean": 0.5584337201713062,
+   "rms_adjust_max": 1.1815646061823792
+  },
+  "M3": {
+   "converged": 100,
+   "rms_adjust_mean": 0.5152205433352353,
+   "rms_adjust_max": 1.0955242057277117
+  },
+  "M4": {
+   "converged": 100,
+   "rms_adjust_mean": 0.7374324676531208,
+   "rms_adjust_max": 0.9882489010104498
+  },
+  "STAR": {
+   "converged": 100,
+   "rms_adjust_mean": 0.7019877391845532,
+   "rms_adjust_max": 1.3666372833039035
+  }
+ },
+ "star": {
+  "lam_counts": {
+   "0.1": 8,
+   "0.2": 8,
+   "0.4": 6,
+   "0.8": 9,
+   "1.5": 18,
+   "2.5": 11,
+   "4.0": 5,
+   "6.5": 1,
+   "16.0": 1,
+   "25.0": 33
+  },
+  "gamma_counts": {
+   "0.0": 52,
+   "0.15": 28,
+   "0.35": 9,
+   "1.0": 11
+  },
+  "lam_at_lower": 8,
+  "lam_at_upper": 33,
+  "sigma_hat_median": 0.7033042114198236,
+  "sigma_hat_min": 0.2947753911187774,
+  "sigma_hat_max": 1.2418463842877165,
+  "resid_scale_over_sigma_hat_max": 1.211870024087878,
+  "frac_resid_gt_3sigma_max": 0.125,
+  "cases_with_resid_gt_3sigma": 51
+ }
+}

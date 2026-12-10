@@ -1,0 +1,99 @@
+{
+  "cases": 100,
+  "held_out_readings": 3200,
+  "methods": {
+    "TP TK-GMRF": "TK-GMRF lai, Student-t + K (thanhphan)",
+    "TP T-GMRF": "T-GMRF, EB theo case (thanhphan)",
+    "RG STAR": "STAR-GSR, LOO-CV (Rạng)",
+    "KH M3": "M3 Huber λ=0.5 δ=1 (Khoa)",
+    "KH M1": "M1 λ=0.75 (Khoa)",
+    "neighbour mean": "(mốc) trung bình có trọng số của hàng xóm"
+  },
+  "mean_trimmed_loo_rmse": {
+    "KH M1": 0.7129449244773812,
+    "KH M3": 0.7070800924030586,
+    "RG STAR": 0.6777918633435511,
+    "TP T-GMRF": 0.7019485688281901,
+    "TP TK-GMRF": 0.6656855946940806,
+    "neighbour mean": 0.7139905490901798
+  },
+  "hybrid_minus_other_trimmed": {
+    "TP T-GMRF": {
+      "mean_diff": -0.036262974134109296,
+      "se": 0.006677897033273256,
+      "share_hybrid_better": 0.73
+    },
+    "RG STAR": {
+      "mean_diff": -0.012106268649470554,
+      "se": 0.004021930472801248,
+      "share_hybrid_better": 0.64
+    },
+    "KH M3": {
+      "mean_diff": -0.04139449770897775,
+      "se": 0.006611369244357792,
+      "share_hybrid_better": 0.75
+    },
+    "KH M1": {
+      "mean_diff": -0.047259329783300164,
+      "se": 0.006965343244794027,
+      "share_hybrid_better": 0.78
+    },
+    "neighbour mean": {
+      "mean_diff": -0.048304954396098915,
+      "se": 0.007036210581532895,
+      "share_hybrid_better": 0.75
+    }
+  },
+  "mean_plain_loo_rmse": {
+    "KH M1": 0.9760018783181276,
+    "KH M3": 0.9679546988580706,
+    "RG STAR": 0.930801993159942,
+    "TP T-GMRF": 0.9566132742269743,
+    "TP TK-GMRF": 0.9133534851835169,
+    "neighbour mean": 0.9684727819991178
+  },
+  "hybrid_minus_other_plain": {
+    "TP T-GMRF": {
+      "mean_diff": -0.0432597890434573,
+      "se": 0.006038704586503446,
+      "share_hybrid_better": 0.8
+    },
+    "RG STAR": {
+      "mean_diff": -0.01744850797642541,
+      "se": 0.0037402088894785196,
+      "share_hybrid_better": 0.67
+    },
+    "KH M3": {
+      "mean_diff": -0.05460121367455411,
+      "se": 0.00632838739009355,
+      "share_hybrid_better": 0.82
+    },
+    "KH M1": {
+      "mean_diff": -0.06264839313461043,
+      "se": 0.006495997054750796,
+      "share_hybrid_better": 0.84
+    },
+    "neighbour mean": {
+      "mean_diff": -0.05511929681560085,
+      "se": 0.006866474136642968,
+      "share_hybrid_better": 0.75
+    }
+  },
+  "cases_won_trimmed": {
+    "TP TK-GMRF": 44,
+    "RG STAR": 26,
+    "TP T-GMRF": 15,
+    "KH M1": 8,
+    "KH M3": 7
+  },
+  "max_self_consistency_gap": {
+    "KH M1": 0.0,
+    "KH M3": 0.0,
+    "RG STAR": 0.053029123888865826,
+    "TP T-GMRF": 7.137234803167303e-09,
+    "TP TK-GMRF": 5.214559450905654e-09,
+    "neighbour mean": 0.0
+  },
+  "repo_commit": "c48ebba84c56b8be62b3ba5c87ce995bcaef95ed",
+  "seconds": 482.3
+}

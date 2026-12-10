@@ -1,0 +1,636 @@
+{
+  "data": "contributions/2670309_tran_anh_khoa/results/simulated_data.csv.gz",
+  "data_rows": 38400,
+  "simulations": 1200,
+  "test_simulations": 600,
+  "repo_commit": "c48ebba84c56b8be62b3ba5c87ce995bcaef95ed",
+  "uncommitted_changes_in_contributions": true,
+  "best_test_main": "TP TK-GMRF",
+  "test_main_rmse": {
+    "TP TK-GMRF": 0.32656697754580705,
+    "TP T-GMRF fixed": 0.404914132996468,
+    "TP T-GMRF": 0.4081558923185231,
+    "RG STAR": 0.41243238646780517,
+    "KH M3": 0.43685480146824573,
+    "KH M1": 0.4585959049435082,
+    "MD M1U": 0.47390955894354925,
+    "KH M2": 0.47450105116581676,
+    "DL M1": 0.4772660887731974,
+    "DL M3": 0.4861204970882871,
+    "DL M2": 0.5147299235255111,
+    "RG Huber+L": 0.52480193767136,
+    "KH M4": 0.5448660711761647,
+    "DL M4": 0.54486607703672,
+    "KH M3 CV": 0.6040350916363306,
+    "KH M1 GCV": 0.6089799835713969,
+    "KH M1U GCV": 0.6323368927766605,
+    "KH M1 LOO": 0.6339805684527341,
+    "KH M1 CV": 0.6354468290794784,
+    "KH M1U LOO": 0.6361197765513269,
+    "KH M2 CV": 0.653850148966125,
+    "RAW": 0.9621592848392879
+  },
+  "test_all_rmse": {
+    "TP TK-GMRF": 0.4197754961896337,
+    "TP T-GMRF fixed": 0.47383787163564184,
+    "TP T-GMRF": 0.4665559083058874,
+    "RG STAR": 0.463471704038007,
+    "KH M3": 0.5030484272780107,
+    "KH M1": 0.553113804975746,
+    "MD M1U": 0.5666777880265664,
+    "KH M2": 0.5364741763664723,
+    "DL M1": 0.5712635367828777,
+    "DL M3": 0.5213998708890043,
+    "DL M2": 0.5399627750122931,
+    "RG Huber+L": 0.5571940153130824,
+    "KH M4": 0.6505517077252408,
+    "DL M4": 0.6505517185021467,
+    "KH M3 CV": 0.6555476115148148,
+    "KH M1 GCV": 0.7207219482547856,
+    "KH M1U GCV": 0.7295871920227044,
+    "KH M1 LOO": 0.7195714302854938,
+    "KH M1 CV": 0.7219129408525627,
+    "KH M1U LOO": 0.7271444680512251,
+    "KH M2 CV": 0.6709265095527026,
+    "RAW": 1.0937327866533229
+  },
+  "paired_vs_best_test_main": {
+    "TP T-GMRF fixed": {
+      "n": 200,
+      "mean_diff": 0.07834715545066097,
+      "se": 0.005100114480428099,
+      "share_a_better": 0.14
+    },
+    "TP T-GMRF": {
+      "n": 200,
+      "mean_diff": 0.0815889147727161,
+      "se": 0.00542038368176107,
+      "share_a_better": 0.15
+    },
+    "RG STAR": {
+      "n": 200,
+      "mean_diff": 0.08586540892199816,
+      "se": 0.009640000453404907,
+      "share_a_better": 0.245
+    },
+    "KH M3": {
+      "n": 200,
+      "mean_diff": 0.11028782392243869,
+      "se": 0.005849891728698477,
+      "share_a_better": 0.1
+    },
+    "KH M1": {
+      "n": 200,
+      "mean_diff": 0.13202892739770114,
+      "se": 0.0073421640087498,
+      "share_a_better": 0.085
+    },
+    "MD M1U": {
+      "n": 200,
+      "mean_diff": 0.14734258139774215,
+      "se": 0.007662532674370793,
+      "share_a_better": 0.065
+    },
+    "KH M2": {
+      "n": 200,
+      "mean_diff": 0.1479340736200097,
+      "se": 0.007213603796291887,
+      "share_a_better": 0.08
+    },
+    "DL M1": {
+      "n": 200,
+      "mean_diff": 0.15069911122739033,
+      "se": 0.007645856524528047,
+      "share_a_better": 0.075
+    },
+    "DL M3": {
+      "n": 200,
+      "mean_diff": 0.15955351954248,
+      "se": 0.005929553506831494,
+      "share_a_better": 0.035
+    },
+    "DL M2": {
+      "n": 200,
+      "mean_diff": 0.18816294597970398,
+      "se": 0.00642590870625693,
+      "share_a_better": 0.035
+    },
+    "RG Huber+L": {
+      "n": 200,
+      "mean_diff": 0.19823496012555286,
+      "se": 0.009536844486298634,
+      "share_a_better": 0.065
+    },
+    "KH M4": {
+      "n": 200,
+      "mean_diff": 0.21829909363035757,
+      "se": 0.009362069258164404,
+      "share_a_better": 0.04
+    },
+    "DL M4": {
+      "n": 200,
+      "mean_diff": 0.21829909949091283,
+      "se": 0.009362069643563706,
+      "share_a_better": 0.04
+    },
+    "KH M3 CV": {
+      "n": 200,
+      "mean_diff": 0.27746811409052363,
+      "se": 0.014764290592509036,
+      "share_a_better": 0.035
+    },
+    "KH M1 GCV": {
+      "n": 200,
+      "mean_diff": 0.2824130060255899,
+      "se": 0.015463402731061802,
+      "share_a_better": 0.03
+    },
+    "KH M1U GCV": {
+      "n": 200,
+      "mean_diff": 0.30576991523085334,
+      "se": 0.016198837485501678,
+      "share_a_better": 0.03
+    },
+    "KH M1 LOO": {
+      "n": 200,
+      "mean_diff": 0.30741359090692705,
+      "se": 0.014227567457503313,
+      "share_a_better": 0.025
+    },
+    "KH M1 CV": {
+      "n": 200,
+      "mean_diff": 0.3088798515336713,
+      "se": 0.015322601989508619,
+      "share_a_better": 0.02
+    },
+    "KH M1U LOO": {
+      "n": 200,
+      "mean_diff": 0.3095527990055198,
+      "se": 0.014633627708191651,
+      "share_a_better": 0.025
+    },
+    "KH M2 CV": {
+      "n": 200,
+      "mean_diff": 0.327283171420318,
+      "se": 0.013823506204118697,
+      "share_a_better": 0.02
+    },
+    "RAW": {
+      "n": 200,
+      "mean_diff": 0.6355923072934809,
+      "se": 0.015937871536747392,
+      "share_a_better": 0.0
+    }
+  },
+  "paired_vs_best_test_all": {
+    "TP T-GMRF fixed": {
+      "n": 600,
+      "mean_diff": 0.05406237544600809,
+      "se": 0.003746133410978589,
+      "share_a_better": 0.2633333333333333
+    },
+    "TP T-GMRF": {
+      "n": 600,
+      "mean_diff": 0.0467804121162537,
+      "se": 0.004112280778296727,
+      "share_a_better": 0.30833333333333335
+    },
+    "RG STAR": {
+      "n": 600,
+      "mean_diff": 0.04369620784837332,
+      "se": 0.005172187647166752,
+      "share_a_better": 0.37333333333333335
+    },
+    "KH M3": {
+      "n": 600,
+      "mean_diff": 0.08327293108837693,
+      "se": 0.004593660253531357,
+      "share_a_better": 0.22166666666666668
+    },
+    "KH M1": {
+      "n": 600,
+      "mean_diff": 0.13333830878611225,
+      "se": 0.005532493976283396,
+      "share_a_better": 0.15333333333333332
+    },
+    "MD M1U": {
+      "n": 600,
+      "mean_diff": 0.1469022918369327,
+      "se": 0.005438256961762597,
+      "share_a_better": 0.125
+    },
+    "KH M2": {
+      "n": 600,
+      "mean_diff": 0.11669868017683856,
+      "se": 0.005110886146793307,
+      "share_a_better": 0.15666666666666668
+    },
+    "DL M1": {
+      "n": 600,
+      "mean_diff": 0.151488040593244,
+      "se": 0.006224223375621392,
+      "share_a_better": 0.15833333333333333
+    },
+    "DL M3": {
+      "n": 600,
+      "mean_diff": 0.10162437469937068,
+      "se": 0.005208744806001012,
+      "share_a_better": 0.22
+    },
+    "DL M2": {
+      "n": 600,
+      "mean_diff": 0.12018727882265938,
+      "se": 0.005134482592430732,
+      "share_a_better": 0.18166666666666667
+    },
+    "RG Huber+L": {
+      "n": 600,
+      "mean_diff": 0.1374185191234487,
+      "se": 0.006188884240273641,
+      "share_a_better": 0.165
+    },
+    "KH M4": {
+      "n": 600,
+      "mean_diff": 0.23077621153560712,
+      "se": 0.007778875720792302,
+      "share_a_better": 0.11666666666666667
+    },
+    "DL M4": {
+      "n": 600,
+      "mean_diff": 0.23077622231251288,
+      "se": 0.007778875960603752,
+      "share_a_better": 0.11666666666666667
+    },
+    "KH M3 CV": {
+      "n": 600,
+      "mean_diff": 0.2357721153251811,
+      "se": 0.009495274467227668,
+      "share_a_better": 0.1
+    },
+    "KH M1 GCV": {
+      "n": 600,
+      "mean_diff": 0.30094645206515186,
+      "se": 0.010564307594648104,
+      "share_a_better": 0.08333333333333333
+    },
+    "KH M1U GCV": {
+      "n": 600,
+      "mean_diff": 0.3098116958330707,
+      "se": 0.010242889406126165,
+      "share_a_better": 0.07
+    },
+    "KH M1 LOO": {
+      "n": 600,
+      "mean_diff": 0.29979593409586003,
+      "se": 0.009609687044817516,
+      "share_a_better": 0.07166666666666667
+    },
+    "KH M1 CV": {
+      "n": 600,
+      "mean_diff": 0.302137444662929,
+      "se": 0.009913039630460335,
+      "share_a_better": 0.07166666666666667
+    },
+    "KH M1U LOO": {
+      "n": 600,
+      "mean_diff": 0.3073689718615914,
+      "se": 0.009789658925372029,
+      "share_a_better": 0.06833333333333333
+    },
+    "KH M2 CV": {
+      "n": 600,
+      "mean_diff": 0.25115101336306894,
+      "se": 0.009011676913810053,
+      "share_a_better": 0.08666666666666667
+    },
+    "RAW": {
+      "n": 600,
+      "mean_diff": 0.673957290463689,
+      "se": 0.011825619527917688,
+      "share_a_better": 0.0016666666666666668
+    }
+  },
+  "implementation_agreement_test": {
+    "M1 λ=0.5": {
+      "Dương Lễ": {
+        "test_main_rmse": 0.4772660887731974,
+        "test_all_rmse": 0.5712635367828778,
+        "max_abs_diff_vs_ref": 0.0,
+        "converged": 600,
+        "n": 600
+      },
+      "Khoa": {
+        "test_main_rmse": 0.4772660887731975,
+        "test_all_rmse": 0.5712635367828779,
+        "max_abs_diff_vs_ref": 3.197442310920451e-14,
+        "converged": 600,
+        "n": 600
+      },
+      "Rạng": {
+        "test_main_rmse": 0.4772660887731975,
+        "test_all_rmse": 0.5712635367828779,
+        "max_abs_diff_vs_ref": 3.197442310920451e-14,
+        "converged": 600,
+        "n": 600
+      }
+    },
+    "M1U λ=0.5": {
+      "Khoa": {
+        "test_main_rmse": 0.475021212249807,
+        "test_all_rmse": 0.5670335485731754,
+        "max_abs_diff_vs_ref": 0.0,
+        "converged": 600,
+        "n": 600
+      },
+      "Rạng": {
+        "test_main_rmse": 0.475021212249807,
+        "test_all_rmse": 0.5670335485731754,
+        "max_abs_diff_vs_ref": 0.0,
+        "converged": 600,
+        "n": 600
+      },
+      "Trung Anh": {
+        "test_main_rmse": 0.4750212122498068,
+        "test_all_rmse": 0.5670335485731754,
+        "max_abs_diff_vs_ref": 2.842170943040401e-14,
+        "converged": 600,
+        "n": 600
+      }
+    },
+    "M2 λ=0.5": {
+      "Dương Lễ": {
+        "test_main_rmse": 0.5147299235255111,
+        "test_all_rmse": 0.5399627750122931,
+        "max_abs_diff_vs_ref": 0.0,
+        "converged": 600,
+        "n": 600
+      },
+      "Khoa": {
+        "test_main_rmse": 0.5147299277801526,
+        "test_all_rmse": 0.5399627830723343,
+        "max_abs_diff_vs_ref": 2.4408298351374924e-06,
+        "converged": 600,
+        "n": 600
+      },
+      "Rạng": {
+        "test_main_rmse": 0.5147299276903857,
+        "test_all_rmse": 0.539962782968761,
+        "max_abs_diff_vs_ref": 2.4281936816805683e-06,
+        "converged": 600,
+        "n": 600
+      }
+    },
+    "M3 λ=0.2 δ=0.5": {
+      "Dương Lễ": {
+        "test_main_rmse": 0.4861204970882871,
+        "test_all_rmse": 0.5213998708890044,
+        "max_abs_diff_vs_ref": 0.0,
+        "converged": 600,
+        "n": 600
+      },
+      "Khoa": {
+        "test_main_rmse": 0.48612049682440595,
+        "test_all_rmse": 0.5213998706264085,
+        "max_abs_diff_vs_ref": 7.961043024806713e-08,
+        "converged": 600,
+        "n": 600
+      },
+      "Rạng": {
+        "test_main_rmse": 0.4861204967507699,
+        "test_all_rmse": 0.5213998705009781,
+        "max_abs_diff_vs_ref": 1.2789457670692173e-07,
+        "converged": 600,
+        "n": 600
+      }
+    },
+    "M4 λ=0.5": {
+      "Dương Lễ": {
+        "test_main_rmse": 0.54486607703672,
+        "test_all_rmse": 0.6505517185021467,
+        "max_abs_diff_vs_ref": 0.0,
+        "converged": 600,
+        "n": 600
+      },
+      "Khoa": {
+        "test_main_rmse": 0.5448660711761646,
+        "test_all_rmse": 0.650551707725241,
+        "max_abs_diff_vs_ref": 6.218370138810769e-07,
+        "converged": 600,
+        "n": 600
+      },
+      "Rạng": {
+        "test_main_rmse": 0.5448660712382221,
+        "test_all_rmse": 0.6505517077672807,
+        "max_abs_diff_vs_ref": 6.152872664699771e-07,
+        "converged": 600,
+        "n": 600
+      }
+    },
+    "M1 λ=0.75": {
+      "Khoa": {
+        "test_main_rmse": 0.4585959049435082,
+        "test_all_rmse": 0.5531138049757459,
+        "max_abs_diff_vs_ref": 0.0,
+        "converged": 600,
+        "n": 600
+      },
+      "Dương Lễ": {
+        "test_main_rmse": 0.4585959049435081,
+        "test_all_rmse": 0.5531138049757459,
+        "max_abs_diff_vs_ref": 2.4868995751603507e-14,
+        "converged": 600,
+        "n": 600
+      },
+      "Rạng": {
+        "test_main_rmse": 0.4585959049435082,
+        "test_all_rmse": 0.5531138049757459,
+        "max_abs_diff_vs_ref": 0.0,
+        "converged": 600,
+        "n": 600
+      },
+      "Trung Anh": {
+        "test_main_rmse": 0.458595904943508,
+        "test_all_rmse": 0.5531138049757458,
+        "max_abs_diff_vs_ref": 3.197442310920451e-14,
+        "converged": 600,
+        "n": 600
+      }
+    },
+    "M1U λ=0.75": {
+      "Khoa": {
+        "test_main_rmse": 0.4739095589435492,
+        "test_all_rmse": 0.5666777880265664,
+        "max_abs_diff_vs_ref": 0.0,
+        "converged": 600,
+        "n": 600
+      },
+      "Rạng": {
+        "test_main_rmse": 0.4739095589435492,
+        "test_all_rmse": 0.5666777880265664,
+        "max_abs_diff_vs_ref": 0.0,
+        "converged": 600,
+        "n": 600
+      },
+      "Trung Anh": {
+        "test_main_rmse": 0.4739095589435492,
+        "test_all_rmse": 0.5666777880265664,
+        "max_abs_diff_vs_ref": 2.842170943040401e-14,
+        "converged": 600,
+        "n": 600
+      }
+    },
+    "M2 λ=1": {
+      "Khoa": {
+        "test_main_rmse": 0.47450105116581676,
+        "test_all_rmse": 0.5364741763664722,
+        "max_abs_diff_vs_ref": 0.0,
+        "converged": 600,
+        "n": 600
+      },
+      "Dương Lễ": {
+        "test_main_rmse": 0.47450104769396906,
+        "test_all_rmse": 0.5364741708626032,
+        "max_abs_diff_vs_ref": 2.939923678724199e-06,
+        "converged": 600,
+        "n": 600
+      },
+      "Rạng": {
+        "test_main_rmse": 0.47450105107446716,
+        "test_all_rmse": 0.5364741762659683,
+        "max_abs_diff_vs_ref": 1.7667996843329092e-08,
+        "converged": 600,
+        "n": 600
+      }
+    },
+    "M3 λ=0.5 δ=1": {
+      "Khoa": {
+        "test_main_rmse": 0.43685480146824573,
+        "test_all_rmse": 0.5030484272780107,
+        "max_abs_diff_vs_ref": 0.0,
+        "converged": 600,
+        "n": 600
+      },
+      "Dương Lễ": {
+        "test_main_rmse": 0.43685480144910394,
+        "test_all_rmse": 0.5030484273549911,
+        "max_abs_diff_vs_ref": 3.4211737443001766e-08,
+        "converged": 600,
+        "n": 600
+      },
+      "Rạng": {
+        "test_main_rmse": 0.43685480140637795,
+        "test_all_rmse": 0.5030484272244617,
+        "max_abs_diff_vs_ref": 2.2150889122940498e-08,
+        "converged": 600,
+        "n": 600
+      }
+    }
+  },
+  "reproduction_test": {
+    "RAW vs Khoa benchmark_selection RAW:raw": {
+      "n": 600,
+      "max_abs_diff": 2.3541958382722328e-09
+    },
+    "MD M1U vs Khoa benchmark_selection M1U:global": {
+      "n": 600,
+      "max_abs_diff": 2.259871401122382e-09
+    },
+    "KH M1 vs Khoa benchmark_selection M1:global": {
+      "n": 600,
+      "max_abs_diff": 2.1886679690830135e-09
+    },
+    "KH M2 vs Khoa benchmark_selection M2:global": {
+      "n": 600,
+      "max_abs_diff": 2.644530594508865e-09
+    },
+    "KH M3 vs Khoa benchmark_selection M3:global": {
+      "n": 600,
+      "max_abs_diff": 2.3004896876344105e-09
+    },
+    "KH M4 vs Khoa benchmark_selection M4:global": {
+      "n": 600,
+      "max_abs_diff": 1.9932112071963104e-09
+    },
+    "KH M1 GCV vs Khoa benchmark_selection M1:gcv": {
+      "n": 600,
+      "max_abs_diff": 2.296388190714538e-09
+    },
+    "KH M1 LOO vs Khoa benchmark_selection M1:loo": {
+      "n": 600,
+      "max_abs_diff": 2.296388190714538e-09
+    },
+    "KH M1U GCV vs Khoa benchmark_selection M1U:gcv": {
+      "n": 600,
+      "max_abs_diff": 2.2840521696210203e-09
+    },
+    "KH M1U LOO vs Khoa benchmark_selection M1U:loo": {
+      "n": 600,
+      "max_abs_diff": 2.2840521696210203e-09
+    },
+    "KH M1 CV vs Khoa benchmark_selection M1:cv": {
+      "n": 600,
+      "max_abs_diff": 2.296388190714538e-09
+    },
+    "KH M2 CV vs Khoa benchmark_selection M2:cv": {
+      "n": 600,
+      "max_abs_diff": 2.4165912604345863e-09
+    },
+    "KH M3 CV vs Khoa benchmark_selection M3:cv": {
+      "n": 600,
+      "max_abs_diff": 9.568815184657353e-09
+    },
+    "RAW vs thanhphan benchmark_rows 'RAW'": {
+      "n": 600,
+      "max_abs_diff": 2.3541958382722328e-09
+    },
+    "KH M1 vs thanhphan benchmark_rows 'M1 lam=0.75 (Khoa)'": {
+      "n": 600,
+      "max_abs_diff": 2.1886687462391308e-09
+    },
+    "KH M3 vs thanhphan benchmark_rows 'M3 lam=0.5 delta=1 (Khoa)'": {
+      "n": 600,
+      "max_abs_diff": 2.3004901317236204e-09
+    },
+    "KH M1 GCV vs thanhphan benchmark_rows 'M1 GCV (Khoa)'": {
+      "n": 600,
+      "max_abs_diff": 2.2963883017368403e-09
+    },
+    "RG STAR vs thanhphan benchmark_rows 'STAR LOO-CV (Rang)'": {
+      "n": 600,
+      "max_abs_diff": 5.687476045679318e-09
+    },
+    "TP T-GMRF vs thanhphan benchmark_rows 'T-GMRF nu=4 sd=1'": {
+      "n": 600,
+      "max_abs_diff": 1.1826961521244073e-08
+    },
+    "TP T-GMRF fixed vs thanhphan benchmark_rows 'T-GMRF nu=4 fixed lq=4'": {
+      "n": 600,
+      "max_abs_diff": 2.0423691071691508e-09
+    }
+  },
+  "not_converged_test": {},
+  "median_seconds_per_simulation": {
+    "DL M1": 4.933349555358291e-05,
+    "DL M2": 0.0014727079978911206,
+    "DL M3": 0.0016089790005935356,
+    "DL M4": 0.0034021874962490983,
+    "KH M1": 7.672950596315786e-05,
+    "KH M1 CV": 0.006102916500822175,
+    "KH M1 GCV": 0.00032756249856902286,
+    "KH M1 LOO": 0.00039852099143899977,
+    "KH M1U GCV": 0.0003041874952032231,
+    "KH M1U LOO": 0.0003728755036718212,
+    "KH M2": 0.0029119164901203476,
+    "KH M2 CV": 0.4862120419929852,
+    "KH M3": 0.0010095829929923639,
+    "KH M3 CV": 0.08278297900687903,
+    "KH M4": 0.008174125003279187,
+    "MD M1U": 7.677050598431379e-05,
+    "RG Huber+L": 0.014957791994675063,
+    "RG STAR": 0.05397491699841339,
+    "TP T-GMRF": 0.02538433350127889,
+    "TP T-GMRF fixed": 0.0056014790025074035,
+    "TP TK-GMRF": 0.017902792002132628
+  },
+  "seconds": 53.6
+}

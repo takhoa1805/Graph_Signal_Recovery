@@ -1,0 +1,2 @@
+# Thêm vào requirements.txt ở gốc repo để chạy bộ kiểm thử của đóng góp này.
+pytest

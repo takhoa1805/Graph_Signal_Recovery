@@ -4,11 +4,11 @@ Project nhóm về khôi phục tín hiệu trên đồ thị cảm biến có n
 
 ## Đọc bài làm hiện có
 
-Dương Lễ (2470102) xây dựng giả thiết và M1–M4. Minh Điềm (2670269) bổ sung phân tích số đo, rà soát căn cứ chọn loss và đề xuất M1 đồng đều để so sánh với M1 có trọng số. Các báo cáo dùng case tham khảo 20260003. Đại diện nhóm, case chính thức và tham số dùng để nộp còn chờ xác nhận.
+Dương Lễ (2470102) xây dựng giả thiết và M1–M4. Minh Điềm (2670269) bổ sung phân tích số đo, rà soát căn cứ chọn loss và đề xuất M1 đồng đều để so sánh với M1 có trọng số. Trung Anh (2670252) bổ sung báo cáo phần tối ưu cho M1 (giải hệ tuyến tính và đối chứng Gradient Descent trên $L_W$, $L_0$). Các báo cáo dùng case tham khảo 20260003. Đại diện nhóm, case chính thức và tham số dùng để nộp còn chờ xác nhận.
 
 - [Phần 1 · Dữ liệu và giả thiết](reports/01_assumptions/report.md)
 - [Phần 2 · Hàm mục tiêu và đối chứng](reports/02_models/report.md)
-- [Đóng góp của Dương Lễ](contributions/2470102_duong_le/README.md) · [Đóng góp của Minh Điềm](contributions/2670269_minh_diem/README.md)
+- [Đóng góp của Dương Lễ](contributions/2470102_duong_le/README.md) · [Đóng góp của Minh Điềm](contributions/2670269_minh_diem/README.md) · [Đóng góp của Trung Anh](contributions/2670252_trung_anh/README.md)
 - [Phân chia công việc theo yêu cầu bài tập](docs/WORK_PLAN.md).
 
 ## Cấu trúc repository
@@ -17,6 +17,7 @@ Dương Lễ (2470102) xây dựng giả thiết và M1–M4. Minh Điềm (2670
 Graph_Signal_Recovery/
 ├── assignment/                   # Notebook, dữ liệu và hướng dẫn gốc của repo nhóm
 ├── contributions/                # Đóng góp theo từng thành viên
+│   ├── 2670252_trung_anh/        # Báo cáo tối ưu M1 (giải hệ và đối chứng GD)
 │   ├── 2670269_minh_diem/        # Căn cứ quan sát và biến thể M1 đối chứng
 │   └── 2470102_duong_le/
 │       ├── notebooks/            # Hai notebook + dữ liệu phiên bản MSSV_MODULO

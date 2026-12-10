@@ -19,6 +19,7 @@ Bốn phần dưới đây tương ứng bốn mục trình bày phương pháp 
 | M3 | Huber | Laplacian | Đối chứng khi muốn giới hạn ảnh hưởng của sai lệch lớn; phần 4 đề xuất làm mô hình nộp | IRLS (GD đối chứng) |
 | M4 | L2 | Graph TV | Đối chứng về biên tín hiệu | ADMM |
 | T-GMRF | Student-t | $\lVert Lx\rVert^2$ (GMRF bậc hai) | Đối chứng về loss không lồi, phạt bậc hai và chọn $(\lambda,\sigma)$ theo từng case bằng likelihood biên; đề xuất của thanhphan (2670371), chờ nhóm xem xét | Variational EM, bước giải đúng bằng trị riêng tổng quát ([bài làm](../contributions/2670371_thanhphan/README.md)) |
+| TK-GMRF (lai) | Student-t | $x^\top Kx$, $K$ là Laplacian đã bỏ xu thế phẳng (của STAR-GSR) | Ghép phần tốt nhất ở mỗi khâu của các bài làm: loss của T-GMRF, bộ phạt của STAR, $\lambda$ theo case bằng empirical Bayes quanh một mức chọn trên TRAIN; đề xuất của thanhphan (2670371), chờ nhóm xem xét | Variational EM của T-GMRF với $Q=K$ ([bài làm](../contributions/2670371_thanhphan_hybrid/README.md)) |
 
 Công thức và căn cứ tích hợp nằm trong [phần 2](../reports/02_models/report.md). Đề bài để nhóm chọn loss và tham số.
 

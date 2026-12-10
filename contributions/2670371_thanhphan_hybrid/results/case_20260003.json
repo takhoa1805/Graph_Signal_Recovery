@@ -1,0 +1,61 @@
+{
+  "case": "20260003",
+  "n": 32,
+  "edges": 77,
+  "model": {
+    "penalty": "K",
+    "nu": 4.0,
+    "lam_scaled": 9.802685431429024,
+    "lam": 2.577014707455395,
+    "q": 3.803891923111462,
+    "rank": 29
+  },
+  "sigma_hat": 0.54171685106375,
+  "iterations": 69,
+  "converged": true,
+  "system_residual": 2.5908925598829625e-14,
+  "rms_change_from_y": 0.5503528799777743,
+  "smoothness_xKx": {
+    "y": 44.923310091387336,
+    "x_hat": 0.2991727406233573
+  },
+  "planar_trend_range_in_x_hat": 2.9694582260866724,
+  "lowest_weights": [
+    {
+      "node": 16,
+      "y": 18.26674675,
+      "x_hat": 19.487958448980958,
+      "weight": 0.5380233614586355
+    },
+    {
+      "node": 11,
+      "y": 18.03256989,
+      "x_hat": 19.084540370333148,
+      "weight": 0.6286983074626824
+    },
+    {
+      "node": 4,
+      "y": 16.9223828,
+      "x_hat": 17.8240842123416,
+      "weight": 0.711932786911466
+    },
+    {
+      "node": 10,
+      "y": 17.78728106,
+      "x_hat": 18.585483441813697,
+      "weight": 0.7744667913963431
+    },
+    {
+      "node": 8,
+      "y": 18.81161689,
+      "x_hat": 18.02410732946969,
+      "weight": 0.7841484935598443
+    }
+  ],
+  "readings_with_weight_below_0.5": 0,
+  "vs_tgmrf": {
+    "rms_diff": 0.1712365406832621,
+    "max_abs_diff": 0.39929031691511696
+  },
+  "note": "Observed case, hidden truth unknown. None of these numbers is a scoring RMSE."
+}

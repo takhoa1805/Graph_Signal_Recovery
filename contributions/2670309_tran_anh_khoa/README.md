@@ -32,7 +32,8 @@
 ├── scripts/
 │   ├── validate.py              # 19 kiểm tra cài đặt -> results/validation_report.json
 │   ├── benchmark.py             # mô phỏng hiệu chỉnh, chọn tham số -> results/benchmark_*, calibration.json, figures/b*
-│   └── run_case.py              # áp dụng trên case thật -> results/case_*, figures/c*
+│   ├── run_case.py              # áp dụng trên case thật -> results/case_*, figures/c*
+│   └── export_simulations.py    # xuất dữ liệu mô phỏng -> results/simulated_data.csv.gz
 ├── results/                     # JSON/CSV kết quả (tạo lại được bằng các script)
 ├── figures/                     # hình dùng trong báo cáo
 └── reports/                     # 03_optimization.md, 04_experiments.md
@@ -46,6 +47,7 @@ Từ gốc repo, sau khi cài [requirements.txt](../../requirements.txt) vào `.
 .venv/bin/python contributions/2670309_tran_anh_khoa/scripts/validate.py                  # khoảng 6 giây
 .venv/bin/python contributions/2670309_tran_anh_khoa/scripts/benchmark.py --workers 8     # khoảng 2 phút
 .venv/bin/python contributions/2670309_tran_anh_khoa/scripts/run_case.py --case 20260003  # cần benchmark_summary.json
+.venv/bin/python contributions/2670309_tran_anh_khoa/scripts/export_simulations.py        # vài giây, cần calibration.json
 ```
 
 Windows: thay `.venv/bin/python` bằng `.\.venv\Scripts\python.exe`. Các script tìm file theo vị trí của chính chúng nên gọi được từ thư mục nào cũng được. Seed cố định: chạy lại cho cùng bảng kết quả.
@@ -63,6 +65,21 @@ Windows: thay `.venv/bin/python` bằng `.\.venv\Scripts\python.exe`. Các scrip
 | Giới hạn | [Phần 4, mục 4.5](reports/04_experiments.md#45-giới-hạn-mô-hình-và-thực-nghiệm) |
 
 `benchmark_grid.csv.gz` và `benchmark_selection.csv` (bảng chi tiết từng mô phỏng) cũng được lưu để kiểm tra lại.
+
+### Dữ liệu mô phỏng dùng chung
+
+[results/simulated_data.csv.gz](results/simulated_data.csv.gz) chứa đúng 1 200 bài toán mô phỏng của benchmark (100 đồ thị × 6 kịch bản × 2 lần lặp, 38 400 dòng), để thành viên khác chấm mô hình của mình trên cùng dữ liệu.
+
+| Cột | Ý nghĩa |
+|---|---|
+| `case` | Mã case thật trong `data/public_cases.json`; lấy vị trí, cạnh và trọng số của đồ thị từ đó |
+| `split` | `TRAIN` (chọn tham số) hoặc `TEST` (chỉ dùng để báo cáo) |
+| `scenario`, `rep` | Kịch bản S1–S6 và lần lặp 0–1; tham số từng kịch bản ở [simulated_scenarios.json](results/simulated_scenarios.json) |
+| `node_id` | 0–31, cùng thứ tự với `y` của case |
+| `x_true`, `y` | Tín hiệu thật đã sinh và quan sát nhiễu |
+| `is_outlier` | 1 nếu nút bị cộng ngoại lai |
+
+Cách dùng: với mỗi nhóm `(case, scenario, rep)`, giải mô hình trên đồ thị của `case` với `y`, tính RMSE so với `x_true`; chỉ chỉnh tham số trên `TRAIN`, báo cáo trên `TEST` (bảng chính là S1 + S2). Script tự kiểm tra rằng RMSE(`y`, `x_true`) khớp hàng RAW của `benchmark_grid.csv.gz`; giải M3 ($\lambda=0{,}5$, $\delta=1$) trên dữ liệu đã lưu cho lại RMSE của benchmark với sai khác dưới $10^{-8}$.
 
 ## Điểm chờ nhóm thống nhất
 

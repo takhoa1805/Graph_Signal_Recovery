@@ -31,7 +31,7 @@ Khác biệt giữa hai bản giúp tách "vài outlier" khỏi "nhiễu Gauss l
 | S5_rough_signal | $\ell=0{,}1$, bump lớn hơn (tín hiệu kém trơn), + 2 outlier |
 | S6_true_step | thêm một bậc thang thật cao 3 dọc một đường thẳng (biên thật), + 2 outlier |
 
-**Phân chia và lặp.** 100 đồ thị sắp theo mã case: vị trí chẵn là TRAIN (50), lẻ là TEST (50). Mỗi đồ thị × 6 kịch bản × 2 lần lặp cho tổng 1 200 mô phỏng. Seed cố định nên chạy lại cho đúng cùng bảng. Mỗi mô phỏng giải 5 mô hình trên lưới 14 giá trị $\lambda$ (M3 thêm 4 giá trị $\delta$). Tham số "global" chỉ được chọn trên TRAIN (S1+S2) rồi cố định trước khi đánh giá TEST. Mọi lần giải đều đạt chứng nhận ≤ $10^{-8}$; script dừng nếu có lần giải không hội tụ.
+**Phân chia và lặp.** 100 đồ thị sắp theo mã case: vị trí chẵn là TRAIN (50), lẻ là TEST (50). Mỗi đồ thị × 6 kịch bản × 2 lần lặp cho tổng 1 200 mô phỏng. Seed cố định nên chạy lại cho đúng cùng bảng. Mỗi mô phỏng giải 5 mô hình trên lưới 14 giá trị $\lambda$ (M3 thêm 4 giá trị $\delta$). Tham số "global" chỉ được chọn trên TRAIN (S1+S2) rồi cố định trước khi đánh giá TEST. Mọi lần giải đều đạt chứng nhận ≤ $10^{-8}$; script dừng nếu có lần giải không hội tụ. Toàn bộ 1 200 cặp $(x^\star, y)$ đã sinh được lưu ở [`results/simulated_data.csv.gz`](../results/simulated_data.csv.gz) (tạo bằng `scripts/export_simulations.py`) để các mô hình khác của nhóm được so sánh trên cùng dữ liệu.
 
 ## 4.2. Kết quả trên TEST
 

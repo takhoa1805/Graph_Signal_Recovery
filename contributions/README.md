@@ -4,6 +4,7 @@
 |---|---|---|---|
 | Dương Lễ — 2470102 | Phần 1: giả thiết; phần 2: hàm mục tiêu và đề xuất M1–M4 | Phần 3–4, mã và kết quả tham khảo | [2470102_duong_le](2470102_duong_le/README.md) |
 | Minh Điềm — 2670269 | Phân tích dữ liệu cho H1–H4 và lập luận chọn loss | Đối chứng M1 đồng đều, bàn giao công thức phần 3 | [2670269_minh_diem](2670269_minh_diem/README.md) |
+| Trần Anh Khoa — 2670309 | Phần 3: solver M1–M4 và M1 đồng đều, chứng nhận KKT, chọn tham số; phần 4: mô phỏng hiệu chỉnh theo dữ liệu thật, case 20260003, giới hạn | 19 kiểm tra cài đặt đối chiếu phần 1–2; đề xuất M3 λ=0,5, δ=1 (chờ nhóm duyệt) | [2670309_tran_anh_khoa](2670309_tran_anh_khoa/README.md) |
 | thanhphan — 2670371 | Phần 2–4 cho mô hình đề xuất riêng T-GMRF: nhiễu Student-t, phạt $\lVert Lx\rVert^2$, $(\lambda,\sigma)$ ước lượng từng case bằng empirical Bayes | So sánh với M1, M3 (Khoa) và STAR (Rạng) trên mô phỏng của Khoa; ablation; kiểm thử | [2670371_thanhphan](2670371_thanhphan/README.md) |
 
 Thêm thư mục `<mssv>_<ten_khong_dau>/` cho mỗi thành viên. Chỉ tạo thư mục khi có người và bài làm thực tế; không điền MSSV mẫu vào danh sách nhóm chính thức.

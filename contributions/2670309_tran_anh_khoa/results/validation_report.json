@@ -1,0 +1,139 @@
+{
+  "passed": 19,
+  "total": 19,
+  "checks": [
+    {
+      "group": "A",
+      "name": "all 100 cases load and pass structure checks",
+      "passed": true,
+      "detail": "100 cases, n=32, edges 73-86, sha256 581382a11aad",
+      "seconds": 0.0
+    },
+    {
+      "group": "A",
+      "name": "both public_cases.json copies have equal content",
+      "passed": true,
+      "detail": "equal after parsing",
+      "seconds": 0.005
+    },
+    {
+      "group": "A",
+      "name": "modulo mapping equals Duong Le's SOURCE_LOADER",
+      "passed": true,
+      "detail": "8 IDs identical; 2470102 -> 20260003, 2670309 -> 20260010",
+      "seconds": 0.206
+    },
+    {
+      "group": "A",
+      "name": "case 20260003 statistics equal Minh Diem's analysis JSON",
+      "passed": true,
+      "detail": "y stats, weights, degree, strength, edge gaps, Spearman rhos match to 1e-12",
+      "seconds": 0.168
+    },
+    {
+      "group": "A",
+      "name": "weights are a Gaussian kernel of edge length in every case",
+      "passed": true,
+      "detail": "w = exp(a d^2), a in [-6.8587, -6.8587], max fit error 6.3e-07 (weights given to 6 dp)",
+      "seconds": 0.002
+    },
+    {
+      "group": "B",
+      "name": "Laplacian identities on all cases (L_W and L_0)",
+      "passed": true,
+      "detail": "200 Laplacians: symmetric, L1=0, PSD, rank n-1, L = D-W = B'diag(c)B, x'Lx = sum c(xi-xj)^2",
+      "seconds": 0.011
+    },
+    {
+      "group": "C",
+      "name": "Duong Le's 3-node hand solutions (lambda=1, delta=1, y=(0,6,0))",
+      "passed": true,
+      "detail": "max errors M1 4e-16, M1U 4e-16, M2 0e+00, M3 3e-09, M4 0e+00",
+      "seconds": 0.002
+    },
+    {
+      "group": "C",
+      "name": "lambda = 0 returns y for every model",
+      "passed": true,
+      "detail": "exact",
+      "seconds": 0.0
+    },
+    {
+      "group": "C",
+      "name": "M1 equals its spectral closed form U diag(1/(1+lam mu)) U' y",
+      "passed": true,
+      "detail": "M1 and M1U, 5 lambdas, <= 1e-10",
+      "seconds": 0.001
+    },
+    {
+      "group": "D",
+      "name": "reproduce Duong Le's saved predictions for case 20260003",
+      "passed": true,
+      "detail": "max abs diff M1 1.1e-14, M2 1.1e-07, M3 6.6e-09, M4 3.0e-07",
+      "seconds": 0.009
+    },
+    {
+      "group": "D",
+      "name": "reproduce Duong Le's saved objectives and edge energies",
+      "passed": true,
+      "detail": "objectives within 1e-6 (ours never higher), energies within 1e-5",
+      "seconds": 0.009
+    },
+    {
+      "group": "E",
+      "name": "agree with Duong Le's solver_reference on all 100 cases",
+      "passed": true,
+      "detail": "never a worse objective; max |x diff| M1 3.2e-14, M1U 3.2e-14, M2 2.2e-06, M3 5.7e-08, M4 5.9e-07",
+      "seconds": 2.609
+    },
+    {
+      "group": "E",
+      "name": "IRLS vs gradient descent (M3) and Cholesky vs gradient descent (M1, M1U)",
+      "passed": true,
+      "detail": "10 cases x 4 configs x 2 lambdas, max |x diff| 1.9e-08",
+      "seconds": 0.15
+    },
+    {
+      "group": "F",
+      "name": "every model converges with KKT certificate <= 1e-8 (100 cases x 5 lambdas)",
+      "passed": true,
+      "detail": "M1: 500 solves, max cert 9e-13, max iter 1; M1U: 500 solves, max cert 1e-12, max iter 1; M2: 500 solves, max cert 7e-13, max iter 669; M3: 500 solves, max cert 1e-08, max iter 74; M4: 500 solves, max cert 5e-14, max iter 378",
+      "seconds": 3.871
+    },
+    {
+      "group": "F",
+      "name": "IRLS objective never increases (majorise-minimise)",
+      "passed": true,
+      "detail": "20 cases x 3 deltas, monotone",
+      "seconds": 0.051
+    },
+    {
+      "group": "F",
+      "name": "certificate detects non-optimal points",
+      "passed": true,
+      "detail": "perturbing the optimum by 1e-3 raises every certificate above 1e-5",
+      "seconds": 0.009
+    },
+    {
+      "group": "G",
+      "name": "invariances stated in Part 2",
+      "passed": true,
+      "detail": "shift & scale equivariance (all models), w*k with lam/k, M1 mean/range, M1U==M1 for unit weights",
+      "seconds": 0.026
+    },
+    {
+      "group": "H",
+      "name": "masked M1: hidden node equals weighted mean of its neighbours",
+      "passed": true,
+      "detail": "nodes 0, 11, 16 (harmonic condition)",
+      "seconds": 0.0
+    },
+    {
+      "group": "H",
+      "name": "closed-form leave-one-out equals brute-force refits (M1, M1U)",
+      "passed": true,
+      "detail": "3 lambdas x 2 models, exact to 1e-10",
+      "seconds": 0.007
+    }
+  ]
+}

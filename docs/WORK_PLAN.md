@@ -6,8 +6,8 @@ Bốn phần dưới đây tương ứng bốn mục trình bày phương pháp 
 |---|---|---|---|
 | 1. Giả thiết | Dữ kiện đề, tín hiệu, nhiễu, outlier, quan hệ giữa các đỉnh và giới hạn giả thiết | Dương Lễ đề xuất H1–H4, Minh Điềm (2670269) kiểm tra trên dữ liệu quan sát | [reports/01_assumptions](../reports/01_assumptions/report.md) |
 | 2. Hàm mục tiêu | Ký hiệu, biến, công thức loss, ý nghĩa thành phần và lý do lựa chọn | Dương Lễ đề xuất M1–M4, Minh Điềm bổ sung M1 đồng đều để so sánh | [reports/02_models](../reports/02_models/report.md) |
-| 3. Phương pháp tối ưu | Thuật toán, chọn tham số, tiêu chí dừng, kiểm tra hội tụ/tính hợp lý | Chưa phân công trong dữ liệu hiện có; có phương án tham khảo từ Dương Lễ | [reports/03_optimization](../reports/03_optimization/README.md) |
-| 4. Thực nghiệm | So sánh, trực quan hóa nghiệm, kết quả kiểm tra và giới hạn mô hình | Chưa phân công trong dữ liệu hiện có; có kết quả tham khảo từ Dương Lễ | [reports/04_experiments](../reports/04_experiments/README.md) |
+| 3. Phương pháp tối ưu | Thuật toán, chọn tham số, tiêu chí dừng, kiểm tra hội tụ/tính hợp lý | Trần Anh Khoa (2670309) đã nộp bản đóng góp, chờ nhóm xem xét | [reports/03_optimization](../reports/03_optimization/README.md) |
+| 4. Thực nghiệm | So sánh, trực quan hóa nghiệm, kết quả kiểm tra và giới hạn mô hình | Trần Anh Khoa (2670309) đã nộp bản đóng góp, chờ nhóm xem xét | [reports/04_experiments](../reports/04_experiments/README.md) |
 
 ## Đề xuất mô hình hiện có
 
@@ -16,7 +16,7 @@ Bốn phần dưới đây tương ứng bốn mục trình bày phương pháp 
 | M1 | L2 | Laplacian | Baseline toán học | Giải hệ tuyến tính, đối chứng GD |
 | M1 đồng đều | L2 | Laplacian với hệ số cạnh bằng 1 | Đối chứng riêng cho trọng số | Giải hệ với L₀ |
 | M2 | L1 | Laplacian | Đối chứng kháng outlier | ADMM |
-| M3 | Huber | Laplacian | Đối chứng khi muốn giới hạn ảnh hưởng của sai lệch lớn | Gradient descent |
+| M3 | Huber | Laplacian | Đối chứng khi muốn giới hạn ảnh hưởng của sai lệch lớn; phần 4 đề xuất làm mô hình nộp | IRLS (GD đối chứng) |
 | M4 | L2 | Graph TV | Đối chứng về biên tín hiệu | ADMM |
 | T-GMRF | Student-t | $\lVert Lx\rVert^2$ (GMRF bậc hai) | Đối chứng về loss không lồi, phạt bậc hai và chọn $(\lambda,\sigma)$ theo từng case bằng likelihood biên; đề xuất của thanhphan (2670371), chờ nhóm xem xét | Variational EM, bước giải đúng bằng trị riêng tổng quát ([bài làm](../contributions/2670371_thanhphan/README.md)) |
 

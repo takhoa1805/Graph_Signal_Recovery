@@ -21,17 +21,29 @@ MODULES = ("graph.py", "solvers.py", "tuning.py")
 
 SECTION_VI = r"""## VI. PHẦN TRÌNH BÀY MÔ HÌNH
 
-Thuyết minh đầy đủ: `reports/01_assumptions` → `reports/04_experiments` của repo nhóm. Tóm tắt:
+Mục này tự đủ để hiểu cách tạo `x_hat`; mã ở Mục VII là đúng mã đã dùng.
 
-**1. Giả thiết.** $y=x^\star+\varepsilon+s$: $\varepsilon$ nhiễu đo dày đặc, $s$ thưa (vài outlier). Hai cảm biến nối cạnh có trọng số lớn thường có giá trị thật gần nhau (tính trơn *mềm*). Tín hiệu có thể có xu thế phẳng theo tọa độ $a+b\xi+c\eta$; phạt Laplacian thuần sẽ kéo các đỉnh biên về trung bình, nên phần xu thế phẳng được miễn phạt một phần. Không gán nhãn đỉnh lỗi chỉ từ một lần đo.
+**1. Giả thiết.** $y=x^\star+\varepsilon+s$: $\varepsilon$ là nhiễu đo dày đặc, $s$ thưa (vài outlier). Hai cảm biến nối bằng cạnh có trọng số lớn thường có giá trị thật gần nhau (tính trơn *mềm*). Tín hiệu có thể có xu thế phẳng theo tọa độ $a+b\xi+c\eta$. Phạt Laplacian thuần sẽ kéo các đỉnh biên về trung bình, nên phần xu thế phẳng được miễn phạt một phần. Không gán nhãn đỉnh lỗi chỉ từ một lần đo.
 
 **2. Hàm mục tiêu (STAR-GSR).**
-$$\hat x=\arg\min_x\sum_iH_\delta(x_i-y_i)+\frac\lambda2x^TR_\gamma x,\quad R_\gamma=(1-\gamma)K+\gamma L,$$
-$L=B^T\mathrm{diag}(w)B$ (Laplacian tổ hợp, $L\mathbf1=0$), $K=L-LP(P^TLP)^+P^TL$ với $P$ là tọa độ căn giữa ($K$ triệt tiêu mọi mặt phẳng). $H_\delta$ là Huber: bình phương khi $|r|\le\delta$, tuyến tính khi vượt ngưỡng, nên một số đo lệch lớn chỉ kéo nghiệm với lực tối đa $\delta$. Hàm lồi, bức, $C^1$; $\nabla J=\mathrm{clip}(x-y,\pm\delta)+\lambda R_\gamma x=0$ là điều kiện cần và đủ.
+$$\hat x=\arg\min_x\sum_iH_\delta(x_i-y_i)+\frac\lambda2x^TR_\gamma x,\quad R_\gamma=(1-\gamma)K+\gamma L.$$
+Ở đây $L=B^T\mathrm{diag}(w)B$ là Laplacian tổ hợp ($L\mathbf1=0$), và $K=L-LP(P^TLP)^+P^TL$ với $P$ là ma trận tọa độ đã căn giữa, nên $K$ triệt tiêu mọi mặt phẳng. $H_\delta$ là hàm Huber: bình phương khi $|r|\le\delta$, tuyến tính khi vượt ngưỡng, nên một số đo lệch lớn chỉ kéo nghiệm với lực tối đa $\delta$. Hàm mục tiêu lồi, bức và $C^1$; $\nabla J=\mathrm{clip}(x-y,\pm\delta)+\lambda R_\gamma x=0$ là điều kiện cần và đủ.
 
-**3. Tối ưu và chọn tham số.** FISTA trên biến ngoại lai $s$ (dạng tương đương $\frac12\|y-x-s\|^2+\delta\|s\|_1+\frac\lambda2x^TR_\gamma x$, giải $x$ qua phân rã phổ $R_\gamma$), sau đó Newton tập hoạt để đạt KKT; chỉ chấp nhận khi $\|\nabla J(\hat x)\|_\infty\le10^{-8}\max(\|y\|_\infty,\delta)$. $\hat\sigma$ ước lượng bằng $1{,}4826\cdot$MAD phần dư nghiệm thử, hiệu chỉnh bậc tự do. $(\lambda,\delta,\gamma)$ chọn trên lưới cố định bằng **trimmed leave-one-out CV** (bỏ 12,5% sai số LOO lớn nhất), không dùng tín hiệu thật.
+**3. Tối ưu.**
+- *Giai đoạn 1:* chạy FISTA, có khởi động lại thích nghi, trên biến ngoại lai $s$ của dạng tương đương $\frac12\|y-x-s\|^2+\delta\|s\|_1+\frac\lambda2x^TR_\gamma x$; $x$ được giải qua phân rã phổ của $R_\gamma$, tối đa 3.000 vòng.
+- *Giai đoạn 2:* xen kẽ Newton tập hoạt (inlier/outlier) với bước MM/IRLS $(W+\lambda R_\gamma)x=Wy$, $W=\mathrm{diag}(\min(1,\delta/|r_i|))$, tối đa 2.000 bước. Mọi bước đều không làm tăng $J$.
+- *Chứng nhận hội tụ:* chỉ khi $\|\nabla J(\hat x)\|_\infty\le10^{-9}\min(\delta,\max_i|y_i-\mathrm{med}\,y|)+10^3\varepsilon_{\text{máy}}(1+\lambda\|R_\gamma\|_2)\max(\|\hat x\|_\infty,\|y_I\|_\infty)$, với $I$ là tập inlier. Ngưỡng **không** tỉ lệ theo $\max|y|$, nên một outlier rất lớn không làm lỏng chứng nhận.
 
-**4. Thực nghiệm và giới hạn.** Mô phỏng có nhãn tự sinh trên 100 đồ thị của đề (kết quả trong `experiments/monte_carlo/summary.json`) dùng để so STAR với M1–M4 trước khi chọn; đó không phải điểm chấm. Giới hạn: làm mờ biên gián đoạn thật, kém với cụm outlier kề nhau cùng chiều, phụ thuộc tọa độ khi $\gamma<1$, LOO-CV đo sai số dự báo số đo chứ không phải RMSE thật.
+**4. Chọn tham số (không dùng tín hiệu thật).**
+- *Ước lượng $\hat\sigma$:* khởi đầu bền $1{,}4826\cdot\mathrm{med}_{(i,j)\in E}|y_i-y_j|/\sqrt2$, sau đó 4 vòng nghiệm thử Huber với $R=K$, lấy MAD phần dư và hiệu chỉnh bậc tự do.
+- *Lưới:* $(\lambda,\delta,\gamma)$ chọn trên lưới cố định $\lambda\in\{0{,}1;\dots;25\}$, $\delta\in\{1;1{,}345;1{,}85\}\hat\sigma$, $\gamma\in\{0;0{,}15;0{,}35;1\}$, bằng **trimmed leave-one-out CV**: dùng ma trận mũ $S=(W+\lambda R)^{-1}W$ và bỏ 12,5% sai số LOO lớn nhất.
+
+**5. Thực nghiệm và giới hạn.** Trên mô phỏng có nhãn tự sinh với 100 đồ thị của đề, RMSE trung bình của STAR là 0,264 (tín hiệu trơn có xu thế phẳng), 0,331 (trơn không xu thế) và 0,485 (hai vùng hằng). Các con số tương ứng của M1 (λ=0,5) là 0,380; 0,406; 0,501, và của M3 cố định là 0,344; 0,352; 0,451. Đây là mô phỏng, **không** phải điểm chấm. Giới hạn:
+- (i) Làm mờ biên gián đoạn thật: kịch bản vùng hằng kém M3.
+- (ii) Một cụm outlier kề nhau, cùng chiều kéo lệch cả vùng lân cận. Khi có từ 6/32 đỉnh outlier (19%) trở lên, số outlier vượt mức cắt 12,5% của trimmed LOO-CV, nên bước chọn tham số có thể hỏng.
+- (iii) Phụ thuộc tọa độ khi $\gamma<1$.
+- (iv) LOO-CV đo sai số dự báo số đo, không phải RMSE thật.
+- (v) λ có thể rơi vào biên trên của lưới (25), như với case 20260086 của bộ nộp. Lưới rộng tới 100 chọn λ=100 cho case này với LOO chỉ tốt hơn 0,3%, nhưng làm kết quả mô phỏng trung bình kém đi, nên vẫn giữ lưới đã đặt trước.
 """
 
 VII_HEADER = """# VII. CODE TÍNH ĐÁP ÁN — STAR-GSR (chép tự động từ src/graph_signal_recovery: graph.py, solvers.py, tuning.py)

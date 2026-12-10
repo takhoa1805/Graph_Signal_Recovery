@@ -31,6 +31,7 @@ $env:PYTHONPATH = "src"
 ## Trạng thái và điểm chờ nhóm
 
 - Bộ nộp hiện tại giả định nhóm một thành viên, đại diện 2570785. Có thêm thành viên thì tạo lại bằng `notebooks/make_submission_notebook.py`.
-- STAR chọn λ=25, đúng biên trên của lưới mặc định; lưới rộng (`--tag _wide`) chưa chạy lại sau lần sửa solver ngày 07/12/2026.
+- STAR chọn λ=25, đúng biên trên của lưới mặc định. Lưới rộng chạy lại ngày 10/12/2026 vẫn kém hơn trên mô phỏng (0,269 / 0,345 / 0,513). Riêng case 20260086, lưới rộng chọn λ=100 với LOO tốt hơn 0,3%. Giữ lưới đặt trước; chi tiết trong [phần 4](reports/04_experiments/report.md).
+- `tests/test_submission_bundle.py` kiểm chính bộ nộp `submission/`: cell đề ghim SHA-256 theo bản gốc của môn, ánh xạ MSSV so trực tiếp với code của notebook môn, CSV khớp package, chạy lại notebook cho CSV trùng từng byte.
 - Nhóm chưa thống nhất mô hình nộp; chỉ tích hợp vào `src/`, `reports/`, `experiments/`, `notebooks/`, `submission/` chung sau khi nhóm xem xét, theo [quy trình đóng góp](../../docs/CONTRIBUTING.md).
 - Kết quả mô phỏng dùng tín hiệu tự sinh, không phải điểm chấm trên case thật.

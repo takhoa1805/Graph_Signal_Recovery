@@ -1,0 +1,1176 @@
+{
+  "simulations": 1200,
+  "reps": 2,
+  "test_graphs": 50,
+  "calibrated_params": {
+    "sigma": 0.8,
+    "gradient": 4,
+    "bump_amp": 1.0,
+    "n_bumps": 3,
+    "ell": 0.3,
+    "n_out": 0,
+    "out_lo": 2.5,
+    "out_hi": 4.0,
+    "step": 0.0
+  },
+  "seed": 20261207,
+  "teammates_code": {
+    "khoa": {
+      "origin": "git archive",
+      "branch": "origin/feature/2670309-part-03-04",
+      "commit": "f6ee56c8fa280051063ae92d5e5976b298240d08"
+    },
+    "rang": {
+      "origin": "git archive",
+      "branch": "origin/feature/2570785-part-03-04",
+      "commit": "5e62e60cb0795e1c79734648bb566153f53d81c4"
+    }
+  },
+  "this_code_commit": "db01d01bf5e213e006522eab57f655b4568f3dac (+ uncommitted changes)",
+  "consistency_checks": {
+    "calibration_matches_khoa": true,
+    "global_choice_matches_khoa": true,
+    "m3_test_main_khoa": 0.4369,
+    "m3_test_main_here": 0.4368548014538666
+  },
+  "train_rmse_main": {
+    "T-GMRF nu=2 sd=0.5": 0.426345585035297,
+    "T-GMRF nu=2 sd=1": 0.4192808536023495,
+    "T-GMRF nu=2 sd=2": 0.42916856523788793,
+    "T-GMRF nu=2 sd=4": 0.4421957766398187,
+    "T-GMRF nu=2 sd=none": 0.45585975817488134,
+    "T-GMRF nu=4 sd=0.5": 0.42640179148098084,
+    "T-GMRF nu=4 sd=1": 0.41049359925653156,
+    "T-GMRF nu=4 sd=2": 0.41556102558646296,
+    "T-GMRF nu=4 sd=4": 0.4285181752488644,
+    "T-GMRF nu=4 sd=none": 0.4428025068499575,
+    "T-GMRF nu=10 sd=0.5": 0.45071902461875113,
+    "T-GMRF nu=10 sd=1": 0.4229552057667593,
+    "T-GMRF nu=10 sd=2": 0.42138810713455416,
+    "T-GMRF nu=10 sd=4": 0.43359936395132054,
+    "T-GMRF nu=10 sd=none": 0.4488334264099922,
+    "T-GMRF nu=inf sd=0.5": 0.49359503850727093,
+    "T-GMRF nu=inf sd=1": 0.4600518076857529,
+    "T-GMRF nu=inf sd=2": 0.44770935202302486,
+    "T-GMRF nu=inf sd=4": 0.4568762917333067,
+    "T-GMRF nu=inf sd=none": 0.4713438635756297
+  },
+  "chosen_on_train": {
+    "method": "T-GMRF nu=4 sd=1",
+    "nu": 4.0,
+    "prior_sd": 1.0
+  },
+  "train_rmse_main_fixed_ablation": {
+    "T-GMRF nu=4 fixed lq=1": 0.4490845013853027,
+    "T-GMRF nu=4 fixed lq=2": 0.4147324277147929,
+    "T-GMRF nu=4 fixed lq=4": 0.40762088131024227,
+    "T-GMRF nu=4 fixed lq=8": 0.4212693375268403
+  },
+  "fixed_chosen_on_train": "T-GMRF nu=4 fixed lq=4",
+  "test_main_rmse": {
+    "T-GMRF nu=4 fixed lq=4": 0.40491413296227097,
+    "T-GMRF nu=4 sd=1": 0.40815589244284617,
+    "T-GMRF nu=10 sd=2": 0.4110081254707289,
+    "T-GMRF nu=4 fixed lq=2": 0.411491199855542,
+    "T-GMRF nu=10 sd=1": 0.41207611765431473,
+    "T-GMRF nu=4 sd=2": 0.4121231212693408,
+    "STAR LOO-CV (Rang)": 0.412432386471895,
+    "T-GMRF nu=4 fixed lq=8": 0.4159136582784372,
+    "T-GMRF nu=10 sd=4": 0.4194039995555325,
+    "T-GMRF nu=4 sd=4": 0.42077669858708133,
+    "T-GMRF nu=2 sd=1": 0.42198327485633547,
+    "T-GMRF nu=4 sd=0.5": 0.4222402243407939,
+    "T-GMRF nu=2 sd=2": 0.42766828007707075,
+    "T-GMRF nu=2 sd=0.5": 0.42806965746948195,
+    "T-GMRF nu=10 sd=none": 0.42967418981021693,
+    "T-GMRF nu=4 sd=none": 0.4310863646278848,
+    "T-GMRF nu=inf sd=2": 0.43225401771887206,
+    "T-GMRF nu=2 sd=4": 0.4354652252804905,
+    "M3 lam=0.5 delta=1 (Khoa)": 0.4368548014538666,
+    "T-GMRF nu=10 sd=0.5": 0.43872567118481337,
+    "T-GMRF nu=inf sd=4": 0.43900299403642046,
+    "T-GMRF nu=inf sd=1": 0.44303388952089895,
+    "T-GMRF nu=4 fixed lq=1": 0.4437691071590435,
+    "T-GMRF nu=2 sd=none": 0.4449322781316114,
+    "T-GMRF nu=inf sd=none": 0.4477274042937974,
+    "M1 lam=0.75 (Khoa)": 0.45859590493115404,
+    "T-GMRF nu=inf sd=0.5": 0.4777187662081323,
+    "T-GMRF prior L (ablation) sd=2": 0.5698677587829668,
+    "M1 GCV (Khoa)": 0.6089799835443658,
+    "T-GMRF prior L (ablation) sd=none": 0.6362690143138684,
+    "RAW": 0.9621592847859353
+  },
+  "paired_test_main": {
+    "T-GMRF nu=4 sd=1 vs M3 lam=0.5 delta=1 (Khoa)": {
+      "n": 200,
+      "mean_diff": -0.028698909011020502,
+      "se": 0.003686855105131496,
+      "share_a_better": 0.735
+    },
+    "T-GMRF nu=4 sd=1 vs M1 lam=0.75 (Khoa)": {
+      "n": 200,
+      "mean_diff": -0.05044001248830792,
+      "se": 0.006127253659512097,
+      "share_a_better": 0.725
+    },
+    "T-GMRF nu=4 sd=1 vs STAR LOO-CV (Rang)": {
+      "n": 200,
+      "mean_diff": -0.0042764940290488255,
+      "se": 0.009198058078263262,
+      "share_a_better": 0.43
+    },
+    "T-GMRF nu=4 sd=1 vs M1 GCV (Khoa)": {
+      "n": 200,
+      "mean_diff": -0.20082409110151964,
+      "se": 0.014393722735085919,
+      "share_a_better": 0.895
+    },
+    "T-GMRF nu=inf sd=1 vs M1 GCV (Khoa)": {
+      "n": 200,
+      "mean_diff": -0.16594609402346683,
+      "se": 0.012246776627356943,
+      "share_a_better": 0.895
+    },
+    "T-GMRF nu=inf sd=1 vs M1 lam=0.75 (Khoa)": {
+      "n": 200,
+      "mean_diff": -0.015562015410255103,
+      "se": 0.00483754160892426,
+      "share_a_better": 0.67
+    },
+    "T-GMRF nu=4 sd=1 vs T-GMRF nu=inf sd=1": {
+      "n": 200,
+      "mean_diff": -0.034877997078052815,
+      "se": 0.0057341947986151555,
+      "share_a_better": 0.595
+    },
+    "T-GMRF nu=4 sd=1 vs T-GMRF nu=4 sd=none": {
+      "n": 200,
+      "mean_diff": -0.022930472185038672,
+      "se": 0.004786663832990416,
+      "share_a_better": 0.58
+    },
+    "T-GMRF nu=4 sd=1 vs T-GMRF nu=4 fixed lq=4": {
+      "n": 200,
+      "mean_diff": 0.0032417594805752427,
+      "se": 0.0016462378208500505,
+      "share_a_better": 0.48
+    },
+    "T-GMRF prior L (ablation) sd=none vs T-GMRF nu=inf sd=none": {
+      "n": 200,
+      "mean_diff": 0.18854161002007097,
+      "se": 0.014318550627412151,
+      "share_a_better": 0.175
+    },
+    "T-GMRF prior L (ablation) sd=2 vs T-GMRF nu=inf sd=2": {
+      "n": 200,
+      "mean_diff": 0.1376137410640948,
+      "se": 0.00721131409136311,
+      "share_a_better": 0.07
+    },
+    "STAR LOO-CV (Rang) vs M3 lam=0.5 delta=1 (Khoa)": {
+      "n": 200,
+      "mean_diff": -0.02442241498197167,
+      "se": 0.009757602452863091,
+      "share_a_better": 0.655
+    }
+  },
+  "paired_test_all": {
+    "T-GMRF nu=4 sd=1 vs M3 lam=0.5 delta=1 (Khoa)": {
+      "n": 600,
+      "mean_diff": -0.036492518977519074,
+      "se": 0.002833795889765211,
+      "share_a_better": 0.7433333333333333
+    },
+    "T-GMRF nu=4 sd=1 vs M1 lam=0.75 (Khoa)": {
+      "n": 600,
+      "mean_diff": -0.08655789667376519,
+      "se": 0.004264086396197769,
+      "share_a_better": 0.7966666666666666
+    },
+    "T-GMRF nu=4 sd=1 vs STAR LOO-CV (Rang)": {
+      "n": 600,
+      "mean_diff": 0.003084204248889476,
+      "se": 0.005180872344475919,
+      "share_a_better": 0.40166666666666667
+    },
+    "T-GMRF nu=4 sd=1 vs M1 GCV (Khoa)": {
+      "n": 600,
+      "mean_diff": -0.25416603997179066,
+      "se": 0.009803417582969222,
+      "share_a_better": 0.9066666666666666
+    },
+    "T-GMRF nu=inf sd=1 vs M1 GCV (Khoa)": {
+      "n": 600,
+      "mean_diff": -0.1746994761013001,
+      "se": 0.00808516549977398,
+      "share_a_better": 0.8633333333333333
+    },
+    "T-GMRF nu=inf sd=1 vs M1 lam=0.75 (Khoa)": {
+      "n": 600,
+      "mean_diff": -0.007091332803274633,
+      "se": 0.003351256682717542,
+      "share_a_better": 0.5966666666666667
+    },
+    "T-GMRF nu=4 sd=1 vs T-GMRF nu=inf sd=1": {
+      "n": 600,
+      "mean_diff": -0.07946656387049057,
+      "se": 0.004545593616582214,
+      "share_a_better": 0.755
+    },
+    "T-GMRF nu=4 sd=1 vs T-GMRF nu=4 sd=none": {
+      "n": 600,
+      "mean_diff": -0.05081812768997461,
+      "se": 0.004702367036460375,
+      "share_a_better": 0.705
+    },
+    "T-GMRF nu=4 sd=1 vs T-GMRF nu=4 fixed lq=4": {
+      "n": 600,
+      "mean_diff": -0.007281963331554791,
+      "se": 0.001456290070562206,
+      "share_a_better": 0.585
+    },
+    "T-GMRF prior L (ablation) sd=none vs T-GMRF nu=inf sd=none": {
+      "n": 600,
+      "mean_diff": 0.16135326092491759,
+      "se": 0.008938521816791929,
+      "share_a_better": 0.22166666666666668
+    },
+    "T-GMRF prior L (ablation) sd=2 vs T-GMRF nu=inf sd=2": {
+      "n": 600,
+      "mean_diff": 0.11944679513469358,
+      "se": 0.0047305251365426185,
+      "share_a_better": 0.13833333333333334
+    },
+    "STAR LOO-CV (Rang) vs M3 lam=0.5 delta=1 (Khoa)": {
+      "n": 600,
+      "mean_diff": -0.039576723226408546,
+      "se": 0.005833712941277583,
+      "share_a_better": 0.6916666666666667
+    }
+  },
+  "tgmrf_coverage95": {
+    "T-GMRF nu=10 sd=0.5": {
+      "S1_calibrated": 0.934375,
+      "S2_calib_2out": 0.95125,
+      "S3_calib_5out": 0.945625,
+      "S4_low_noise": 0.9725,
+      "S5_rough_signal": 0.9390625,
+      "S6_true_step": 0.9046875
+    },
+    "T-GMRF nu=10 sd=1": {
+      "S1_calibrated": 0.93,
+      "S2_calib_2out": 0.9503125,
+      "S3_calib_5out": 0.9534375,
+      "S4_low_noise": 0.9609375,
+      "S5_rough_signal": 0.9246875,
+      "S6_true_step": 0.8875
+    },
+    "T-GMRF nu=10 sd=2": {
+      "S1_calibrated": 0.90875,
+      "S2_calib_2out": 0.9303125,
+      "S3_calib_5out": 0.9371875,
+      "S4_low_noise": 0.9375,
+      "S5_rough_signal": 0.8871875,
+      "S6_true_step": 0.845625
+    },
+    "T-GMRF nu=10 sd=4": {
+      "S1_calibrated": 0.89625,
+      "S2_calib_2out": 0.9065625,
+      "S3_calib_5out": 0.905625,
+      "S4_low_noise": 0.9221875,
+      "S5_rough_signal": 0.8521875,
+      "S6_true_step": 0.8028125
+    },
+    "T-GMRF nu=10 sd=none": {
+      "S1_calibrated": 0.88875,
+      "S2_calib_2out": 0.875625,
+      "S3_calib_5out": 0.845,
+      "S4_low_noise": 0.85875,
+      "S5_rough_signal": 0.8134375,
+      "S6_true_step": 0.75
+    },
+    "T-GMRF nu=2 sd=0.5": {
+      "S1_calibrated": 0.8659375,
+      "S2_calib_2out": 0.89875,
+      "S3_calib_5out": 0.9265625,
+      "S4_low_noise": 0.9128125,
+      "S5_rough_signal": 0.8640625,
+      "S6_true_step": 0.835625
+    },
+    "T-GMRF nu=2 sd=1": {
+      "S1_calibrated": 0.8515625,
+      "S2_calib_2out": 0.8796875,
+      "S3_calib_5out": 0.9140625,
+      "S4_low_noise": 0.8975,
+      "S5_rough_signal": 0.8321875,
+      "S6_true_step": 0.81
+    },
+    "T-GMRF nu=2 sd=2": {
+      "S1_calibrated": 0.8221875,
+      "S2_calib_2out": 0.85625,
+      "S3_calib_5out": 0.8759375,
+      "S4_low_noise": 0.8796875,
+      "S5_rough_signal": 0.7875,
+      "S6_true_step": 0.7634375
+    },
+    "T-GMRF nu=2 sd=4": {
+      "S1_calibrated": 0.806875,
+      "S2_calib_2out": 0.8409375,
+      "S3_calib_5out": 0.83875,
+      "S4_low_noise": 0.8728125,
+      "S5_rough_signal": 0.7515625,
+      "S6_true_step": 0.734375
+    },
+    "T-GMRF nu=2 sd=none": {
+      "S1_calibrated": 0.7971875,
+      "S2_calib_2out": 0.81,
+      "S3_calib_5out": 0.7915625,
+      "S4_low_noise": 0.8146875,
+      "S5_rough_signal": 0.7221875,
+      "S6_true_step": 0.6871875
+    },
+    "T-GMRF nu=4 fixed lq=1": {
+      "S1_calibrated": 0.913125,
+      "S2_calib_2out": 0.935,
+      "S3_calib_5out": 0.9421875,
+      "S4_low_noise": 0.9584375,
+      "S5_rough_signal": 0.9215625,
+      "S6_true_step": 0.895625
+    },
+    "T-GMRF nu=4 fixed lq=2": {
+      "S1_calibrated": 0.91375,
+      "S2_calib_2out": 0.9428125,
+      "S3_calib_5out": 0.955625,
+      "S4_low_noise": 0.9390625,
+      "S5_rough_signal": 0.9134375,
+      "S6_true_step": 0.870625
+    },
+    "T-GMRF nu=4 fixed lq=4": {
+      "S1_calibrated": 0.8975,
+      "S2_calib_2out": 0.929375,
+      "S3_calib_5out": 0.9509375,
+      "S4_low_noise": 0.90375,
+      "S5_rough_signal": 0.8896875,
+      "S6_true_step": 0.8409375
+    },
+    "T-GMRF nu=4 fixed lq=8": {
+      "S1_calibrated": 0.8734375,
+      "S2_calib_2out": 0.908125,
+      "S3_calib_5out": 0.941875,
+      "S4_low_noise": 0.8590625,
+      "S5_rough_signal": 0.859375,
+      "S6_true_step": 0.79625
+    },
+    "T-GMRF nu=4 sd=0.5": {
+      "S1_calibrated": 0.9153125,
+      "S2_calib_2out": 0.939375,
+      "S3_calib_5out": 0.95125,
+      "S4_low_noise": 0.9525,
+      "S5_rough_signal": 0.9159375,
+      "S6_true_step": 0.88375
+    },
+    "T-GMRF nu=4 sd=1": {
+      "S1_calibrated": 0.904375,
+      "S2_calib_2out": 0.9278125,
+      "S3_calib_5out": 0.945,
+      "S4_low_noise": 0.93875,
+      "S5_rough_signal": 0.8928125,
+      "S6_true_step": 0.8584375
+    },
+    "T-GMRF nu=4 sd=2": {
+      "S1_calibrated": 0.879375,
+      "S2_calib_2out": 0.90625,
+      "S3_calib_5out": 0.9228125,
+      "S4_low_noise": 0.9190625,
+      "S5_rough_signal": 0.8484375,
+      "S6_true_step": 0.8090625
+    },
+    "T-GMRF nu=4 sd=4": {
+      "S1_calibrated": 0.8628125,
+      "S2_calib_2out": 0.884375,
+      "S3_calib_5out": 0.88875,
+      "S4_low_noise": 0.905625,
+      "S5_rough_signal": 0.8159375,
+      "S6_true_step": 0.771875
+    },
+    "T-GMRF nu=4 sd=none": {
+      "S1_calibrated": 0.8559375,
+      "S2_calib_2out": 0.8540625,
+      "S3_calib_5out": 0.8259375,
+      "S4_low_noise": 0.8434375,
+      "S5_rough_signal": 0.7790625,
+      "S6_true_step": 0.7240625
+    },
+    "T-GMRF nu=inf sd=0.5": {
+      "S1_calibrated": 0.9425,
+      "S2_calib_2out": 0.9484375,
+      "S3_calib_5out": 0.9390625,
+      "S4_low_noise": 0.94125,
+      "S5_rough_signal": 0.9390625,
+      "S6_true_step": 0.91625
+    },
+    "T-GMRF nu=inf sd=1": {
+      "S1_calibrated": 0.94625,
+      "S2_calib_2out": 0.95125,
+      "S3_calib_5out": 0.9453125,
+      "S4_low_noise": 0.94375,
+      "S5_rough_signal": 0.935,
+      "S6_true_step": 0.8975
+    },
+    "T-GMRF nu=inf sd=2": {
+      "S1_calibrated": 0.93125,
+      "S2_calib_2out": 0.934375,
+      "S3_calib_5out": 0.93625,
+      "S4_low_noise": 0.929375,
+      "S5_rough_signal": 0.9025,
+      "S6_true_step": 0.861875
+    },
+    "T-GMRF nu=inf sd=4": {
+      "S1_calibrated": 0.9209375,
+      "S2_calib_2out": 0.9175,
+      "S3_calib_5out": 0.90875,
+      "S4_low_noise": 0.9171875,
+      "S5_rough_signal": 0.86875,
+      "S6_true_step": 0.81875
+    },
+    "T-GMRF nu=inf sd=none": {
+      "S1_calibrated": 0.909375,
+      "S2_calib_2out": 0.8828125,
+      "S3_calib_5out": 0.853125,
+      "S4_low_noise": 0.8540625,
+      "S5_rough_signal": 0.8275,
+      "S6_true_step": 0.7678125
+    },
+    "T-GMRF prior L (ablation) sd=2": {
+      "S1_calibrated": 0.870625,
+      "S2_calib_2out": 0.925,
+      "S3_calib_5out": 0.929375,
+      "S4_low_noise": 0.938125,
+      "S5_rough_signal": 0.920625,
+      "S6_true_step": 0.8890625
+    },
+    "T-GMRF prior L (ablation) sd=none": {
+      "S1_calibrated": 0.6090625,
+      "S2_calib_2out": 0.7621875,
+      "S3_calib_5out": 0.8278125,
+      "S4_low_noise": 0.5821875,
+      "S5_rough_signal": 0.76375,
+      "S6_true_step": 0.553125
+    }
+  },
+  "tgmrf_width95_main": {
+    "T-GMRF nu=10 sd=0.5": 1.790822263047868,
+    "T-GMRF nu=10 sd=1": 1.6679966840455729,
+    "T-GMRF nu=10 sd=2": 1.5290594910792266,
+    "T-GMRF nu=10 sd=4": 1.4654308743113467,
+    "T-GMRF nu=10 sd=none": 1.4255410665798525,
+    "T-GMRF nu=2 sd=0.5": 1.388029497091041,
+    "T-GMRF nu=2 sd=1": 1.307392746576336,
+    "T-GMRF nu=2 sd=2": 1.226774550279909,
+    "T-GMRF nu=2 sd=4": 1.190963990526971,
+    "T-GMRF nu=2 sd=none": 1.1634823380320822,
+    "T-GMRF nu=4 fixed lq=1": 1.6362992520846489,
+    "T-GMRF nu=4 fixed lq=2": 1.5551134178610646,
+    "T-GMRF nu=4 fixed lq=4": 1.4540306324249934,
+    "T-GMRF nu=4 fixed lq=8": 1.3619531742634996,
+    "T-GMRF nu=4 sd=0.5": 1.5870434890206866,
+    "T-GMRF nu=4 sd=1": 1.4837089639091647,
+    "T-GMRF nu=4 sd=2": 1.375473164800804,
+    "T-GMRF nu=4 sd=4": 1.3271298945451178,
+    "T-GMRF nu=4 sd=none": 1.2943793971813848,
+    "T-GMRF nu=inf sd=0.5": 1.9796969938788487,
+    "T-GMRF nu=inf sd=1": 1.8627433236842739,
+    "T-GMRF nu=inf sd=2": 1.6947634097233368,
+    "T-GMRF nu=inf sd=4": 1.6104046991580574,
+    "T-GMRF nu=inf sd=none": 1.5615030390783224,
+    "T-GMRF prior L (ablation) sd=2": 1.9955423391112914,
+    "T-GMRF prior L (ablation) sd=none": 1.5188662419562773
+  },
+  "tgmrf_sigma_hat_median": {
+    "T-GMRF nu=10 sd=0.5": {
+      "S1_calibrated": 0.6283382188973143,
+      "S2_calib_2out": 0.8178298144779401,
+      "S3_calib_5out": 1.1072100220233727,
+      "S4_low_noise": 0.5101930137407231,
+      "S5_rough_signal": 0.8484866499176955,
+      "S6_true_step": 0.9574170549123859
+    },
+    "T-GMRF nu=10 sd=1": {
+      "S1_calibrated": 0.6741880726637145,
+      "S2_calib_2out": 0.8826408351821423,
+      "S3_calib_5out": 1.1981840654312736,
+      "S4_low_noise": 0.5417312062179369,
+      "S5_rough_signal": 0.9125134552068064,
+      "S6_true_step": 1.0259445319490335
+    },
+    "T-GMRF nu=10 sd=2": {
+      "S1_calibrated": 0.7193995826170512,
+      "S2_calib_2out": 0.9440074344093436,
+      "S3_calib_5out": 1.2663327807399882,
+      "S4_low_noise": 0.5786281696395037,
+      "S5_rough_signal": 0.9720277779029682,
+      "S6_true_step": 1.0923360986086808
+    },
+    "T-GMRF nu=10 sd=4": {
+      "S1_calibrated": 0.7380556371603485,
+      "S2_calib_2out": 0.9766947652406273,
+      "S3_calib_5out": 1.3073071973717734,
+      "S4_low_noise": 0.5899848531124618,
+      "S5_rough_signal": 1.0054606576942056,
+      "S6_true_step": 1.12578806377652
+    },
+    "T-GMRF nu=10 sd=none": {
+      "S1_calibrated": 0.7502135737268053,
+      "S2_calib_2out": 0.9944592345521696,
+      "S3_calib_5out": 1.3435772858551962,
+      "S4_low_noise": 0.5925531044636028,
+      "S5_rough_signal": 1.0252848497803262,
+      "S6_true_step": 1.148260245775119
+    },
+    "T-GMRF nu=2 sd=0.5": {
+      "S1_calibrated": 0.5257427807003442,
+      "S2_calib_2out": 0.5850837818773704,
+      "S3_calib_5out": 0.7359766265404576,
+      "S4_low_noise": 0.3026076451162676,
+      "S5_rough_signal": 0.6160835650523507,
+      "S6_true_step": 0.7118054306804373
+    },
+    "T-GMRF nu=2 sd=1": {
+      "S1_calibrated": 0.5623660320157802,
+      "S2_calib_2out": 0.6332551296756329,
+      "S3_calib_5out": 0.806901244773994,
+      "S4_low_noise": 0.31119311544480366,
+      "S5_rough_signal": 0.6628000474918367,
+      "S6_true_step": 0.7591405967678128
+    },
+    "T-GMRF nu=2 sd=2": {
+      "S1_calibrated": 0.6024804547487881,
+      "S2_calib_2out": 0.6784283639564119,
+      "S3_calib_5out": 0.8668180739834374,
+      "S4_low_noise": 0.31726560429353623,
+      "S5_rough_signal": 0.7118451760526305,
+      "S6_true_step": 0.8162160332416906
+    },
+    "T-GMRF nu=2 sd=4": {
+      "S1_calibrated": 0.6202007716696047,
+      "S2_calib_2out": 0.7037005236616505,
+      "S3_calib_5out": 0.9042333725758154,
+      "S4_low_noise": 0.3225635730134463,
+      "S5_rough_signal": 0.7447682276845318,
+      "S6_true_step": 0.8405705534860758
+    },
+    "T-GMRF nu=2 sd=none": {
+      "S1_calibrated": 0.626709525973843,
+      "S2_calib_2out": 0.7113424453534083,
+      "S3_calib_5out": 0.9297565630538038,
+      "S4_low_noise": 0.32221426792188723,
+      "S5_rough_signal": 0.756554038506752,
+      "S6_true_step": 0.8553735527884854
+    },
+    "T-GMRF nu=4 fixed lq=1": {
+      "S1_calibrated": 0.5633357148775511,
+      "S2_calib_2out": 0.6565331032451869,
+      "S3_calib_5out": 0.8748454118073504,
+      "S4_low_noise": 0.3516878916660287,
+      "S5_rough_signal": 0.6973601792038644,
+      "S6_true_step": 0.8157942902380353
+    },
+    "T-GMRF nu=4 fixed lq=2": {
+      "S1_calibrated": 0.6230924852925077,
+      "S2_calib_2out": 0.7166443222597101,
+      "S3_calib_5out": 0.9550089815184427,
+      "S4_low_noise": 0.39803490194278357,
+      "S5_rough_signal": 0.7607606551642276,
+      "S6_true_step": 0.8887587391744904
+    },
+    "T-GMRF nu=4 fixed lq=4": {
+      "S1_calibrated": 0.6700802056441579,
+      "S2_calib_2out": 0.7720973038272645,
+      "S3_calib_5out": 1.0147049175292722,
+      "S4_low_noise": 0.4546971079783496,
+      "S5_rough_signal": 0.8090470115839529,
+      "S6_true_step": 0.9831720168824494
+    },
+    "T-GMRF nu=4 fixed lq=8": {
+      "S1_calibrated": 0.7182760544920466,
+      "S2_calib_2out": 0.8183007374880986,
+      "S3_calib_5out": 1.0756835120101655,
+      "S4_low_noise": 0.5156690079108475,
+      "S5_rough_signal": 0.8634102614813741,
+      "S6_true_step": 1.0534492450952866
+    },
+    "T-GMRF nu=4 sd=0.5": {
+      "S1_calibrated": 0.5913349086377814,
+      "S2_calib_2out": 0.6955592205043761,
+      "S3_calib_5out": 0.9302950992116026,
+      "S4_low_noise": 0.3631725027771108,
+      "S5_rough_signal": 0.7364170083467482,
+      "S6_true_step": 0.8554110921926267
+    },
+    "T-GMRF nu=4 sd=1": {
+      "S1_calibrated": 0.6302056951135719,
+      "S2_calib_2out": 0.7469413499251047,
+      "S3_calib_5out": 1.0082401708078126,
+      "S4_low_noise": 0.3817299275241688,
+      "S5_rough_signal": 0.7983720580823033,
+      "S6_true_step": 0.9138890321949134
+    },
+    "T-GMRF nu=4 sd=2": {
+      "S1_calibrated": 0.6662878171485933,
+      "S2_calib_2out": 0.8008015073177495,
+      "S3_calib_5out": 1.0782201032753775,
+      "S4_low_noise": 0.3975334116691497,
+      "S5_rough_signal": 0.8526656980307905,
+      "S6_true_step": 0.954635253068404
+    },
+    "T-GMRF nu=4 sd=4": {
+      "S1_calibrated": 0.6917620507356317,
+      "S2_calib_2out": 0.8245934703753166,
+      "S3_calib_5out": 1.1153336307239154,
+      "S4_low_noise": 0.40691979984561255,
+      "S5_rough_signal": 0.8742659953186038,
+      "S6_true_step": 0.9770282140010786
+    },
+    "T-GMRF nu=4 sd=none": {
+      "S1_calibrated": 0.7014510457607845,
+      "S2_calib_2out": 0.8347339476670166,
+      "S3_calib_5out": 1.140470010577991,
+      "S4_low_noise": 0.40509860004230963,
+      "S5_rough_signal": 0.8888083575604806,
+      "S6_true_step": 0.9909601945559353
+    },
+    "T-GMRF nu=inf sd=0.5": {
+      "S1_calibrated": 0.6619856009637963,
+      "S2_calib_2out": 0.9419744744761082,
+      "S3_calib_5out": 1.2114731910203624,
+      "S4_low_noise": 0.7136833382198781,
+      "S5_rough_signal": 0.9334622856552804,
+      "S6_true_step": 1.0215511084149262
+    },
+    "T-GMRF nu=inf sd=1": {
+      "S1_calibrated": 0.7104007827139655,
+      "S2_calib_2out": 1.0306839401953392,
+      "S3_calib_5out": 1.3192220008847206,
+      "S4_low_noise": 0.7706315754738792,
+      "S5_rough_signal": 1.0203658611539486,
+      "S6_true_step": 1.084870816900087
+    },
+    "T-GMRF nu=inf sd=2": {
+      "S1_calibrated": 0.7622370033745152,
+      "S2_calib_2out": 1.108134607450216,
+      "S3_calib_5out": 1.425668564033139,
+      "S4_low_noise": 0.8228748110818044,
+      "S5_rough_signal": 1.1130114949590468,
+      "S6_true_step": 1.175095566027021
+    },
+    "T-GMRF nu=inf sd=4": {
+      "S1_calibrated": 0.7869511839355718,
+      "S2_calib_2out": 1.1439873409392152,
+      "S3_calib_5out": 1.4847287891800596,
+      "S4_low_noise": 0.8447132413874432,
+      "S5_rough_signal": 1.1555515341005744,
+      "S6_true_step": 1.2252877251844403
+    },
+    "T-GMRF nu=inf sd=none": {
+      "S1_calibrated": 0.8012556869504229,
+      "S2_calib_2out": 1.1663651123935714,
+      "S3_calib_5out": 1.5201368226870877,
+      "S4_low_noise": 0.8546676842743299,
+      "S5_rough_signal": 1.1783678761940086,
+      "S6_true_step": 1.2421758356788701
+    },
+    "T-GMRF prior L (ablation) sd=2": {
+      "S1_calibrated": 0.5427156369610762,
+      "S2_calib_2out": 0.8665395252868466,
+      "S3_calib_5out": 1.257731101432709,
+      "S4_low_noise": 0.5856594837095961,
+      "S5_rough_signal": 0.9050403093433597,
+      "S6_true_step": 0.8653653698506406
+    },
+    "T-GMRF prior L (ablation) sd=none": {
+      "S1_calibrated": 0.4649508547121885,
+      "S2_calib_2out": 0.8646472862214041,
+      "S3_calib_5out": 1.3170165445532498,
+      "S4_low_noise": 0.4714974633921424,
+      "S5_rough_signal": 0.914030666166165,
+      "S6_true_step": 0.6244229873596767
+    }
+  },
+  "tgmrf_lam_median": {
+    "T-GMRF nu=10 sd=0.5": {
+      "S1_calibrated": 0.1338196745226921,
+      "S2_calib_2out": 0.15179735071238593,
+      "S3_calib_5out": 0.15514582287874235,
+      "S4_low_noise": 0.14736755455493045,
+      "S5_rough_signal": 0.15017711849041032,
+      "S6_true_step": 0.13581636312257744
+    },
+    "T-GMRF nu=10 sd=1": {
+      "S1_calibrated": 0.2523366200791241,
+      "S2_calib_2out": 0.35832661853245873,
+      "S3_calib_5out": 0.3930460116419984,
+      "S4_low_noise": 0.256057087730152,
+      "S5_rough_signal": 0.33576068046217267,
+      "S6_true_step": 0.2321963797408398
+    },
+    "T-GMRF nu=10 sd=2": {
+      "S1_calibrated": 0.5073978008592398,
+      "S2_calib_2out": 0.8802660585426335,
+      "S3_calib_5out": 1.3046503005415926,
+      "S4_low_noise": 0.40129231948320637,
+      "S5_rough_signal": 0.822646868933246,
+      "S6_true_step": 0.41641861362957283
+    },
+    "T-GMRF nu=10 sd=4": {
+      "S1_calibrated": 0.6687343622957337,
+      "S2_calib_2out": 1.3893034062707643,
+      "S3_calib_5out": 2.3332319766132277,
+      "S4_low_noise": 0.47997082238522704,
+      "S5_rough_signal": 1.3536808903074076,
+      "S6_true_step": 0.5570540228867155
+    },
+    "T-GMRF nu=10 sd=none": {
+      "S1_calibrated": 0.7403007197389588,
+      "S2_calib_2out": 1.7080961098795802,
+      "S3_calib_5out": 3.4132379801389354,
+      "S4_low_noise": 0.4931006769067483,
+      "S5_rough_signal": 1.6181652261023975,
+      "S6_true_step": 0.6339079310238416
+    },
+    "T-GMRF nu=2 sd=0.5": {
+      "S1_calibrated": 0.13733760235199088,
+      "S2_calib_2out": 0.15232129863935334,
+      "S3_calib_5out": 0.16114837043732122,
+      "S4_low_noise": 0.10739661011389495,
+      "S5_rough_signal": 0.14941170767191983,
+      "S6_true_step": 0.13348778489017665
+    },
+    "T-GMRF nu=2 sd=1": {
+      "S1_calibrated": 0.2563448785249185,
+      "S2_calib_2out": 0.32062811784631573,
+      "S3_calib_5out": 0.370772601139835,
+      "S4_low_noise": 0.1318819040015334,
+      "S5_rough_signal": 0.30497199956530346,
+      "S6_true_step": 0.2148002899619238
+    },
+    "T-GMRF nu=2 sd=2": {
+      "S1_calibrated": 0.449310857074257,
+      "S2_calib_2out": 0.6392269789340694,
+      "S3_calib_5out": 0.9576075969765792,
+      "S4_low_noise": 0.15377688844595908,
+      "S5_rough_signal": 0.6404602715210207,
+      "S6_true_step": 0.34620206664696984
+    },
+    "T-GMRF nu=2 sd=4": {
+      "S1_calibrated": 0.5734376267759811,
+      "S2_calib_2out": 0.8752807408717487,
+      "S3_calib_5out": 1.4868224952529354,
+      "S4_low_noise": 0.1629046553886525,
+      "S5_rough_signal": 0.8918054802259998,
+      "S6_true_step": 0.419609802664203
+    },
+    "T-GMRF nu=2 sd=none": {
+      "S1_calibrated": 0.6233579563256201,
+      "S2_calib_2out": 0.9580423136621832,
+      "S3_calib_5out": 1.9510962880940135,
+      "S4_low_noise": 0.15976449944271992,
+      "S5_rough_signal": 1.039836749829846,
+      "S6_true_step": 0.46305577801829134
+    },
+    "T-GMRF nu=4 fixed lq=1": {
+      "S1_calibrated": 0.09733229021048614,
+      "S2_calib_2out": 0.09733229021048614,
+      "S3_calib_5out": 0.09733229021048614,
+      "S4_low_noise": 0.09733229021048614,
+      "S5_rough_signal": 0.09733229021048614,
+      "S6_true_step": 0.09733229021048614
+    },
+    "T-GMRF nu=4 fixed lq=2": {
+      "S1_calibrated": 0.19466458042097232,
+      "S2_calib_2out": 0.1946645804209723,
+      "S3_calib_5out": 0.19466458042097232,
+      "S4_low_noise": 0.19466458042097232,
+      "S5_rough_signal": 0.19466458042097232,
+      "S6_true_step": 0.1946645804209723
+    },
+    "T-GMRF nu=4 fixed lq=4": {
+      "S1_calibrated": 0.3893291608419446,
+      "S2_calib_2out": 0.3893291608419446,
+      "S3_calib_5out": 0.3893291608419446,
+      "S4_low_noise": 0.3893291608419446,
+      "S5_rough_signal": 0.3893291608419446,
+      "S6_true_step": 0.3893291608419446
+    },
+    "T-GMRF nu=4 fixed lq=8": {
+      "S1_calibrated": 0.7786583216838892,
+      "S2_calib_2out": 0.7786583216838892,
+      "S3_calib_5out": 0.7786583216838892,
+      "S4_low_noise": 0.7786583216838889,
+      "S5_rough_signal": 0.778658321683889,
+      "S6_true_step": 0.778658321683889
+    },
+    "T-GMRF nu=4 sd=0.5": {
+      "S1_calibrated": 0.1375391948959645,
+      "S2_calib_2out": 0.15593206862690306,
+      "S3_calib_5out": 0.16361818393697913,
+      "S4_low_noise": 0.12148075847897036,
+      "S5_rough_signal": 0.15423669112586946,
+      "S6_true_step": 0.13548809814853915
+    },
+    "T-GMRF nu=4 sd=1": {
+      "S1_calibrated": 0.2564867735261219,
+      "S2_calib_2out": 0.3449872680559523,
+      "S3_calib_5out": 0.4104891817678753,
+      "S4_low_noise": 0.16949426378100846,
+      "S5_rough_signal": 0.3273614122247768,
+      "S6_true_step": 0.23200612069007173
+    },
+    "T-GMRF nu=4 sd=2": {
+      "S1_calibrated": 0.48812673422467306,
+      "S2_calib_2out": 0.7608088835083373,
+      "S3_calib_5out": 1.09194334827674,
+      "S4_low_noise": 0.21807596951696398,
+      "S5_rough_signal": 0.7421237788212653,
+      "S6_true_step": 0.40159641449947237
+    },
+    "T-GMRF nu=4 sd=4": {
+      "S1_calibrated": 0.6288942548317789,
+      "S2_calib_2out": 1.1211843286664769,
+      "S3_calib_5out": 1.7874466568067287,
+      "S4_low_noise": 0.2421594596736815,
+      "S5_rough_signal": 1.110313248698417,
+      "S6_true_step": 0.5017487124384117
+    },
+    "T-GMRF nu=4 sd=none": {
+      "S1_calibrated": 0.7072114928465918,
+      "S2_calib_2out": 1.3121643443439517,
+      "S3_calib_5out": 2.5209966916056796,
+      "S4_low_noise": 0.23526698863881457,
+      "S5_rough_signal": 1.3075698226075116,
+      "S6_true_step": 0.5394869533049778
+    },
+    "T-GMRF nu=inf sd=0.5": {
+      "S1_calibrated": 0.13003179407487853,
+      "S2_calib_2out": 0.13738793670849347,
+      "S3_calib_5out": 0.1423004238625353,
+      "S4_low_noise": 0.12486457821201802,
+      "S5_rough_signal": 0.13566762589931242,
+      "S6_true_step": 0.1252863245333851
+    },
+    "T-GMRF nu=inf sd=1": {
+      "S1_calibrated": 0.23237456463238848,
+      "S2_calib_2out": 0.3036299963363433,
+      "S3_calib_5out": 0.32937549362773233,
+      "S4_low_noise": 0.22425516710342847,
+      "S5_rough_signal": 0.29485848137059467,
+      "S6_true_step": 0.2091204098868816
+    },
+    "T-GMRF nu=inf sd=2": {
+      "S1_calibrated": 0.4677949365054581,
+      "S2_calib_2out": 0.901122096381652,
+      "S3_calib_5out": 1.2573196491122818,
+      "S4_low_noise": 0.43626766250348037,
+      "S5_rough_signal": 0.8423300043658803,
+      "S6_true_step": 0.3691077602911299
+    },
+    "T-GMRF nu=inf sd=4": {
+      "S1_calibrated": 0.6669782802494557,
+      "S2_calib_2out": 1.724284467532583,
+      "S3_calib_5out": 2.4606065874906053,
+      "S4_low_noise": 0.6267508409490186,
+      "S5_rough_signal": 1.3977639012684269,
+      "S6_true_step": 0.5174157391444836
+    },
+    "T-GMRF nu=inf sd=none": {
+      "S1_calibrated": 0.7530167600560971,
+      "S2_calib_2out": 2.2435572055553648,
+      "S3_calib_5out": 3.897024312923561,
+      "S4_low_noise": 0.7312922303484102,
+      "S5_rough_signal": 1.7920558719751942,
+      "S6_true_step": 0.5875057864150761
+    },
+    "T-GMRF prior L (ablation) sd=2": {
+      "S1_calibrated": 0.15986547559282732,
+      "S2_calib_2out": 0.3593540714373027,
+      "S3_calib_5out": 0.4722511277858825,
+      "S4_low_noise": 0.18090638622206895,
+      "S5_rough_signal": 0.3110005216170628,
+      "S6_true_step": 0.14616211281295588
+    },
+    "T-GMRF prior L (ablation) sd=none": {
+      "S1_calibrated": 0.09586041187746794,
+      "S2_calib_2out": 0.3768402982334731,
+      "S3_calib_5out": 0.6166818160152754,
+      "S4_low_noise": 0.1176057666360125,
+      "S5_rough_signal": 0.3098045617864962,
+      "S6_true_step": 0.07397689122093834
+    }
+  },
+  "tgmrf_weight_outlier_vs_normal": {
+    "T-GMRF nu=10 sd=0.5": {
+      "outlier": 0.6094521062716574,
+      "normal": 1.0203474216041792
+    },
+    "T-GMRF nu=10 sd=1": {
+      "outlier": 0.6023890710979024,
+      "normal": 1.0247847507230359
+    },
+    "T-GMRF nu=10 sd=2": {
+      "outlier": 0.6057448953059448,
+      "normal": 1.028943160457326
+    },
+    "T-GMRF nu=10 sd=4": {
+      "outlier": 0.6115091621543924,
+      "normal": 1.03077311502742
+    },
+    "T-GMRF nu=10 sd=none": {
+      "outlier": 0.6247896123283734,
+      "normal": 1.0307801725670716
+    },
+    "T-GMRF nu=2 sd=0.5": {
+      "outlier": 0.18781100109706222,
+      "normal": 1.0214758081311737
+    },
+    "T-GMRF nu=2 sd=1": {
+      "outlier": 0.19577215204575749,
+      "normal": 1.0385292606363117
+    },
+    "T-GMRF nu=2 sd=2": {
+      "outlier": 0.20827938208383376,
+      "normal": 1.0559961049658069
+    },
+    "T-GMRF nu=2 sd=4": {
+      "outlier": 0.21674023052558783,
+      "normal": 1.0645764064253471
+    },
+    "T-GMRF nu=2 sd=none": {
+      "outlier": 0.24308686236531418,
+      "normal": 1.0667544344819522
+    },
+    "T-GMRF nu=4 fixed lq=1": {
+      "outlier": 0.34228829249117737,
+      "normal": 1.0229551041820537
+    },
+    "T-GMRF nu=4 fixed lq=2": {
+      "outlier": 0.34185460404555135,
+      "normal": 1.0340164704512853
+    },
+    "T-GMRF nu=4 fixed lq=4": {
+      "outlier": 0.35224320522389585,
+      "normal": 1.0450783986695906
+    },
+    "T-GMRF nu=4 fixed lq=8": {
+      "outlier": 0.36968140077986367,
+      "normal": 1.055215565254217
+    },
+    "T-GMRF nu=4 sd=0.5": {
+      "outlier": 0.33943027888613314,
+      "normal": 1.0288761404773215
+    },
+    "T-GMRF nu=4 sd=1": {
+      "outlier": 0.342496232730315,
+      "normal": 1.038269518268712
+    },
+    "T-GMRF nu=4 sd=2": {
+      "outlier": 0.3532124308518263,
+      "normal": 1.0476104336418375
+    },
+    "T-GMRF nu=4 sd=4": {
+      "outlier": 0.3632875668870555,
+      "normal": 1.0519710026701765
+    },
+    "T-GMRF nu=4 sd=none": {
+      "outlier": 0.3855812688728456,
+      "normal": 1.0525677035622747
+    },
+    "T-GMRF nu=inf sd=0.5": {
+      "outlier": 1.0,
+      "normal": 1.0
+    },
+    "T-GMRF nu=inf sd=1": {
+      "outlier": 1.0,
+      "normal": 1.0
+    },
+    "T-GMRF nu=inf sd=2": {
+      "outlier": 1.0,
+      "normal": 1.0
+    },
+    "T-GMRF nu=inf sd=4": {
+      "outlier": 1.0,
+      "normal": 1.0
+    },
+    "T-GMRF nu=inf sd=none": {
+      "outlier": 1.0,
+      "normal": 1.0
+    },
+    "T-GMRF prior L (ablation) sd=2": {
+      "outlier": 1.0,
+      "normal": 1.0
+    },
+    "T-GMRF prior L (ablation) sd=none": {
+      "outlier": 1.0,
+      "normal": 1.0
+    }
+  },
+  "convergence": {
+    "T-GMRF nu=10 sd=0.5": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 247
+    },
+    "T-GMRF nu=10 sd=1": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 559
+    },
+    "T-GMRF nu=10 sd=2": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 607
+    },
+    "T-GMRF nu=10 sd=4": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 1316
+    },
+    "T-GMRF nu=10 sd=none": {
+      "converged": 1200,
+      "at_bound": 64,
+      "n": 1200,
+      "max_iterations": 2037
+    },
+    "T-GMRF nu=2 sd=0.5": {
+      "converged": 1199,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 3000
+    },
+    "T-GMRF nu=2 sd=1": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 1302
+    },
+    "T-GMRF nu=2 sd=2": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 2038
+    },
+    "T-GMRF nu=2 sd=4": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 2972
+    },
+    "T-GMRF nu=2 sd=none": {
+      "converged": 1200,
+      "at_bound": 72,
+      "n": 1200,
+      "max_iterations": 1824
+    },
+    "T-GMRF nu=4 fixed lq=1": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 324
+    },
+    "T-GMRF nu=4 fixed lq=2": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 90
+    },
+    "T-GMRF nu=4 fixed lq=4": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 62
+    },
+    "T-GMRF nu=4 fixed lq=8": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 56
+    },
+    "T-GMRF nu=4 sd=0.5": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 346
+    },
+    "T-GMRF nu=4 sd=1": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 1891
+    },
+    "T-GMRF nu=4 sd=2": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 1413
+    },
+    "T-GMRF nu=4 sd=4": {
+      "converged": 1199,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 3000
+    },
+    "T-GMRF nu=4 sd=none": {
+      "converged": 1200,
+      "at_bound": 65,
+      "n": 1200,
+      "max_iterations": 1602
+    },
+    "T-GMRF nu=inf sd=0.5": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 2
+    },
+    "T-GMRF nu=inf sd=1": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 2
+    },
+    "T-GMRF nu=inf sd=2": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 2
+    },
+    "T-GMRF nu=inf sd=4": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 2
+    },
+    "T-GMRF nu=inf sd=none": {
+      "converged": 1200,
+      "at_bound": 69,
+      "n": 1200,
+      "max_iterations": 2
+    },
+    "T-GMRF prior L (ablation) sd=2": {
+      "converged": 1200,
+      "at_bound": 0,
+      "n": 1200,
+      "max_iterations": 2
+    },
+    "T-GMRF prior L (ablation) sd=none": {
+      "converged": 1200,
+      "at_bound": 285,
+      "n": 1200,
+      "max_iterations": 2
+    }
+  },
+  "star_converged": 600,
+  "m3_converged": 1200,
+  "seconds": 232.2
+}

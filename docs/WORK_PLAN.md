@@ -18,6 +18,7 @@ Bốn phần dưới đây tương ứng bốn mục trình bày phương pháp 
 | M2 | L1 | Laplacian | Đối chứng kháng outlier | ADMM |
 | M3 | Huber | Laplacian | Đối chứng khi muốn giới hạn ảnh hưởng của sai lệch lớn | Gradient descent |
 | M4 | L2 | Graph TV | Đối chứng về biên tín hiệu | ADMM |
+| T-GMRF | Student-t | $\lVert Lx\rVert^2$ (GMRF bậc hai) | Đối chứng về loss không lồi, phạt bậc hai và chọn $(\lambda,\sigma)$ theo từng case bằng likelihood biên; đề xuất của thanhphan (2670371), chờ nhóm xem xét | Variational EM, bước giải đúng bằng trị riêng tổng quát ([bài làm](../contributions/2670371_thanhphan/README.md)) |
 
 Công thức và căn cứ tích hợp nằm trong [phần 2](../reports/02_models/report.md). Đề bài để nhóm chọn loss và tham số.
 

@@ -4,7 +4,7 @@ Project nhóm về khôi phục tín hiệu trên đồ thị cảm biến có n
 
 ## Đọc bài làm hiện có
 
-Dương Lễ (2470102) xây dựng giả thiết và M1–M4. Minh Điềm (2670269) bổ sung phân tích số đo, rà soát căn cứ chọn loss và đề xuất M1 đồng đều để so sánh với M1 có trọng số. Các báo cáo dùng case tham khảo 20260003. Đại diện nhóm, case chính thức và tham số dùng để nộp còn chờ xác nhận.
+Dương Lễ (2470102) xây dựng giả thiết và M1–M4. Minh Điềm (2670269) bổ sung phân tích số đo và đối chứng M1 đồng đều. Báo cáo phần 1–2 dùng **case chính thức 20260070**, do [notebook modulo](contributions/2470102_duong_le/notebooks/Student_Graph_Signal_Assignment_MSSV_MODULO.ipynb) gán cho MSSV đại diện **2670269**. Mô hình và tham số nộp bài chưa chốt.
 
 - [Phần 1 · Dữ liệu và giả thiết](reports/01_assumptions/report.md)
 - [Phần 2 · Hàm mục tiêu và đối chứng](reports/02_models/report.md)
@@ -37,7 +37,7 @@ Graph_Signal_Recovery/
 └── README.md
 ```
 
-Phần 1–2 đã có báo cáo tổng hợp cho case tham khảo. Mỗi thành viên thêm bài trong `contributions/<mssv>_<ten_khong_dau>/`, rồi tích hợp phần đã thống nhất vào khu vực chung. Xem [quy trình đóng góp](docs/CONTRIBUTING.md).
+Phần 1–2 đã có báo cáo tổng hợp cho case nhóm. Mỗi thành viên thêm bài trong `contributions/<mssv>_<ten_khong_dau>/`, rồi tích hợp phần đã thống nhất vào khu vực chung. Xem [quy trình đóng góp](docs/CONTRIBUTING.md).
 
 ## Chạy phần tham khảo của Dương Lễ
 
@@ -61,10 +61,10 @@ Mở `contributions/2470102_duong_le/notebooks/REFERENCE_RUN_2470102_DO_NOT_SUBM
 
 ## Tích hợp và nộp bài
 
-1. Đọc [notebook đề gốc](assignment/Student_Graph_Signal_Assignment.ipynb), nhất là Mục II và VIII.
-2. Tổng hợp [bốn phần báo cáo](reports/README.md), thống nhất MSSV và phương pháp; bổ sung code chung và thực nghiệm nếu thực hiện.
+1. Dùng [notebook modulo của nhóm](contributions/2470102_duong_le/notebooks/Student_Graph_Signal_Assignment_MSSV_MODULO.ipynb) để nạp đúng case; đọc Mục II và VIII để biết yêu cầu bài nộp.
+2. Tổng hợp [bốn phần báo cáo](reports/README.md), thống nhất phương pháp và cập nhật thực nghiệm theo case chính thức.
 3. Hoàn thiện một notebook nhóm và tạo CSV theo [hướng dẫn bộ bài nộp](submission/README.md).
 
-Hai bản `public_cases.json` được giữ nguyên theo nguồn. Chúng có cùng nội dung JSON, gồm 100 case và phiên bản `CST-GRAPH-V1`, nhưng khác cách định dạng file. Loader trong đề gốc kiểm tra MSSV trực tiếp, còn bản đóng góp dùng ánh xạ modulo/SHA-256. Xem [lưu ý phiên bản và tích hợp](docs/INTEGRATION_NOTES.md) trước khi chọn bản dùng cho bài cuối.
+Hai bản `public_cases.json` có cùng nội dung JSON, gồm 100 case và phiên bản `CST-GRAPH-V1`. Loader trong đề gốc kiểm tra MSSV trực tiếp nên không dùng để lấy case của nhóm. Xem [lưu ý phiên bản và tích hợp](docs/INTEGRATION_NOTES.md).
 
 `REFERENCE_PREDICTIONS_NOT_SUBMISSION.csv` chứa kết quả so sánh nhiều mô hình, không có định dạng CSV nộp bài. RMSE mô phỏng và độ lệch so với `y` không phải điểm chấm trên tín hiệu thật.

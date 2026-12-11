@@ -23,11 +23,11 @@ Công thức và căn cứ tích hợp nằm trong [phần 2](../reports/02_mode
 
 ## Các việc tích hợp còn lại
 
-1. Điền đủ MSSV thật và thống nhất một đại diện, giữ MSSV ở dạng chuỗi.
-2. Chọn phiên bản đề/loader dùng cho bài cuối; lưu ý khác biệt được ghi trong [INTEGRATION_NOTES.md](INTEGRATION_NOTES.md).
-3. Thống nhất objective, quy ước ma trận, tham số, solver và tiêu chí kiểm tra; ghi lại lý do lựa chọn trong phần tương ứng.
-4. Đưa mã đã thống nhất vào `src/graph_signal_recovery/`, tích hợp notebook trong `notebooks/` và lưu thực nghiệm mới trong `experiments/`.
-5. Hoàn thiện nội dung Mục VI; code Mục VII được khuyến khích nhưng không bắt buộc. Dù có code trong notebook hay không vẫn phải giải thích được cách tạo `x_hat`.
-6. Chuẩn bị [bộ bài nộp](../submission/README.md) với notebook bắt buộc, CSV bắt buộc và thuyết minh riêng nếu cần.
+Nhóm dùng loader modulo với MSSV đại diện 2670269 và case 20260070. Xem [nguồn và phạm vi bản tham khảo](INTEGRATION_NOTES.md).
+
+1. Thống nhất objective, tham số, solver và tiêu chí kiểm tra theo [bàn giao phần 2](../reports/02_models/report.md).
+2. Đưa mã đã thống nhất vào `src/graph_signal_recovery/`, tích hợp notebook trong `notebooks/` và lưu thực nghiệm mới trong `experiments/`.
+3. Hoàn thiện nội dung Mục VI; code Mục VII được khuyến khích nhưng không bắt buộc. Dù có code trong notebook hay không vẫn phải giải thích được cách tạo `x_hat`.
+4. Chuẩn bị [bộ bài nộp](../submission/README.md) với notebook bắt buộc, CSV bắt buộc và thuyết minh riêng nếu cần.
 
 `reports/`, `src/`, `notebooks/` và `experiments/` hiện là nơi tiếp nhận phần làm tiếp, không thể hiện rằng nhóm đã có phương án cuối cùng.

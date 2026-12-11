@@ -1,8 +1,8 @@
 # Chuẩn bị bộ bài nộp cuối
 
-**Chưa có bộ bài nộp hoàn chỉnh trong thư mục này.** Nhóm còn cần chốt MSSV, đại diện, mô hình, tham số và nghiệm.
+**Chưa có bộ bài nộp hoàn chỉnh trong thư mục này.** MSSV đại diện là 2670269 (case 20260070); nhóm còn cần chốt mô hình, tham số và nghiệm.
 
-Theo Mục II và VIII của [notebook đề](../assignment/Student_Graph_Signal_Assignment.ipynb), khi hoàn thiện cần có:
+Theo Mục II và VIII của [notebook modulo của nhóm](../contributions/2470102_duong_le/notebooks/Student_Graph_Signal_Assignment_MSSV_MODULO.ipynb), khi hoàn thiện cần có:
 
 | File | Yêu cầu |
 |---|---|

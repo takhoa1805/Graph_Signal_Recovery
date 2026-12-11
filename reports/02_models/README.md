@@ -1,6 +1,6 @@
 # Phần 2 · Hàm mục tiêu và đối chứng
 
-[Báo cáo tổng hợp cho case tham khảo 20260003](report.md)
+[Báo cáo và bàn giao công thức cho case chính thức 20260070](report.md)
 
 Từ [căn cứ quan sát ở phần 1](../01_assumptions/report.md), báo cáo xác định M1 có trọng số làm mốc và M1 đồng đều làm đối chứng.
 

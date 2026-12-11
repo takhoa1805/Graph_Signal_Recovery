@@ -1,6 +1,6 @@
 # Phần 1 · Dữ kiện và giả thiết
 
-[Báo cáo tổng hợp cho case tham khảo 20260003](report.md)
+[Báo cáo tổng hợp cho case chính thức 20260070](report.md)
 
 Bắt đầu từ các số đo để xem giả thiết nào được dữ liệu hỗ trợ, rồi chuyển sang [lựa chọn hàm mục tiêu](../02_models/report.md).
 

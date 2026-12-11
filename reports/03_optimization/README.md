@@ -4,4 +4,4 @@
 
 Phần cần bàn giao vào `report.md`: thuật toán cho objective đã chọn, đạo hàm hoặc dưới đạo hàm, cập nhật, cách chọn tham số/bước học, khởi tạo, tiêu chí dừng, giới hạn vòng lặp, kiểm tra điều kiện tối ưu và chi phí tính toán. Mã thống nhất đặt ở `src/graph_signal_recovery/`. Chạy hết vòng lặp không tự chứng minh hội tụ.
 
-Theo [phần 2](../02_models/report.md), solver M1 hiện có dùng $L_W$. Khi chạy đối chứng M1 đồng đều, truyền riêng $L_0$ và ghi tên biến thể cạnh kết quả.
+Theo [bàn giao phần 2](../02_models/report.md#phần-3-ma-trận-và-kiểm-tra-tối-ưu), dựng lại $B$ ($80\times32$), $w$, $L_W$ từ case **20260070** và tính lại bước GD theo phổ của ma trận mới. Khi chạy đối chứng M1 đồng đều, dùng riêng $L_0=B^TB$ và ghi rõ biến thể. Kết quả kiểm tra solver không chốt $\lambda$ hay $\delta$.

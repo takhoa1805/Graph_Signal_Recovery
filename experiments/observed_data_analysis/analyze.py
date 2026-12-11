@@ -79,9 +79,16 @@ def analyze(case, case_id):
     fig, axes = plt.subplots(1, 3, figsize=(13, 4.3), layout="constrained")
     nx.draw_networkx_edges(graph, pos, ax=axes[0], alpha=.3)
     points = axes[0].scatter(*pos.T, c=y, cmap="viridis", s=145)
+    # Nodes 12 and 26 nearly overlap on the official case; move only their labels.
+    offsets = {12: (-14, -15), 26: (14, -15)} if case_id == "20260070" else {}
     for k, xy in enumerate(pos):
-        axes[0].annotate(str(k), xy, ha="center", va="center", fontsize=7,
-                         color="white" if points.norm(y[k]) < .55 else "black")
+        if k in offsets:
+            axes[0].annotate(str(k), xy, xytext=offsets[k], textcoords="offset points",
+                             ha="center", va="center", fontsize=7,
+                             arrowprops={"arrowstyle": "-", "color": ".3"})
+        else:
+            axes[0].annotate(str(k), xy, ha="center", va="center", fontsize=7,
+                             color="white" if points.norm(y[k]) < .55 else "black")
     axes[0].set(title="Observation by node", xlabel="Coordinate 1", ylabel="Coordinate 2", aspect="equal")
     fig.colorbar(points, ax=axes[0], label="Observed y")
     axes[1].scatter(distance[edge], weights[edge], s=16)
@@ -96,16 +103,18 @@ def analyze(case, case_id):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", required=True, help="Exact key in assignment/public_cases.json")
+    parser.add_argument("--case", required=True, help="Exact case key printed by the modulo notebook")
     args = parser.parse_args()
-    source = ROOT / "assignment/public_cases.json"
-    copy = ROOT / "contributions/2470102_duong_le/notebooks/public_cases.json"
+    source = ROOT / "contributions/2470102_duong_le/notebooks/public_cases.json"
+    copy = ROOT / "assignment/public_cases.json"
     raw = source.read_bytes()
     db = json.loads(raw)
     if args.case not in db["cases"]:
         parser.error("Unknown case ID")
     result, fig = analyze(db["cases"][args.case], args.case)
     result.update(case=args.case, version=db["version"], source_case_count=len(db["cases"]),
+                  source_path=source.relative_to(ROOT).as_posix(),
+                  copy_path=copy.relative_to(ROOT).as_posix(),
                   source_sha256=hashlib.sha256(raw).hexdigest(),
                   copy_sha256=hashlib.sha256(copy.read_bytes()).hexdigest(),
                   copies_equal=json.loads(copy.read_bytes()) == db)

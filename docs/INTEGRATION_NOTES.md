@@ -7,13 +7,13 @@
 | Ba file ban đầu của repo nhóm | `assignment/` | Tra cứu trực tiếp MSSV trong danh sách case; MSSV không tồn tại sẽ báo lỗi |
 | Gói bài làm của Dương Lễ | `contributions/2470102_duong_le/` | Bản MSSV_MODULO; giữ case trùng ID, ánh xạ MSSV số bằng modulo, MSSV khác bằng SHA-256 |
 
-Khi nhập project, hai file JSON bằng nhau sau khi phân tích: cùng phiên bản `CST-GRAPH-V1` và cùng 100 case. Hai file khác cách định dạng; hướng dẫn và loader đi kèm cũng khác nhau. Giữ nguyên hai file và hướng dẫn đi kèm để bảo toàn nguồn. Không coi loader modulo là thay đổi đã được nhóm/giảng viên xác nhận cho bài cuối chỉ dựa trên việc nó có trong đóng góp.
+Hai file JSON bằng nhau sau khi phân tích: cùng phiên bản `CST-GRAPH-V1` và cùng 100 case. Khác biệt nằm ở cách chọn khóa. Nhóm đã xác nhận dùng [notebook modulo](../contributions/2470102_duong_le/notebooks/Student_Graph_Signal_Assignment_MSSV_MODULO.ipynb) và JSON đi kèm: **2670269 → 20260070**, 32 đỉnh và 80 cạnh. Đề gốc giữ để đối chiếu; tra trực tiếp MSSV thật không thay thế được cách ánh xạ chính thức của nhóm.
 
 Hai notebook đóng góp được sao chép nguyên vẹn, kể cả output và hình nhúng. `public_cases.json` được đặt cạnh chúng để giữ đường dẫn gốc. Ba file trong `assignment/` chỉ được chuyển vị trí, không chỉnh nội dung.
 
 ## Tích hợp phần 1–2
 
-Minh Điềm (2670269) bổ sung phân tích case 20260003 và biến thể M1 đồng đều. Báo cáo chung giữ M1 có trọng số làm mốc để phần 3 dùng đúng solver và các kết quả tham khảo hiện có. [Đóng góp của Minh Điềm](../contributions/2670269_minh_diem/README.md) · [Công thức bàn giao](../reports/02_models/report.md)
+Minh Điềm (2670269) xây dựng phân tích ban đầu trên 20260003 và đề xuất M1 đồng đều. Báo cáo chung đã đối chiếu lại trên 20260070, giữ M1 có trọng số làm mốc và yêu cầu dựng lại ma trận, chọn tham số và chạy thực nghiệm cho case mới. [Số liệu và hình mới](../experiments/observed_data_analysis/README.md) · [Công thức bàn giao](../reports/02_models/report.md)
 
 ## Phạm vi bản nhập ban đầu
 

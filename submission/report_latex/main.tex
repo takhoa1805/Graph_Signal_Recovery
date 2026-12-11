@@ -139,61 +139,26 @@
 \pagenumbering{arabic}
 
 % ---------------------------------------------------------------------
-%  Thông tin bài nộp và tóm tắt
+%  Tóm tắt
 % ---------------------------------------------------------------------
-
-\section*{Thông tin bài nộp}
-\addcontentsline{toc}{section}{Thông tin bài nộp}
-
-\begin{table}[H]
-  \centering
-  \tablestyle
-  \begin{tabular}{|L{\cw{0.197}{2}}|L{\cw{0.803}{2}}|}
-  \hline
-  \rowcolor{headbg}
-  \textbf{Mục} & \textbf{Nội dung} \\\hline
-  Nhóm & 6 học viên, MSSV: 2470102, 2570785, 2670252, 2670269, 2670309, 2670371 \\\hline
-  MSSV đại diện & 2470102 (phần tử đầu của \code{NHOM\_MSSV}), được gán bộ dữ liệu 20260003: 32 đỉnh, 77 cạnh \\\hline
-  Mô hình nộp & \textbf{TK-GMRF}: loss Student-t ($\nu = 4$), bộ phạt độ trơn bỏ xu thế phẳng $x^{\top}Kx$, mức làm trơn $\lambda$ ước lượng theo từng case bằng empirical Bayes quanh một mức chọn trên mô phỏng \\\hline
-  Tệp nộp & \code{Student\_\allowbreak Graph\_\allowbreak Signal\_\allowbreak Assignment.ipynb} (thuyết minh ở Mục VI, code tạo nghiệm ở Mục VII), \code{submission\_2470102.csv}, \code{Graph\_\allowbreak Signal\_\allowbreak Experiments.ipynb} (thực nghiệm chọn mô hình) và báo cáo này \\\hline
-  \end{tabular}
-\end{table}   % bảng không đánh số
-
-\begin{table}[H]
-  \centering
-  \tablestyle
-  \begin{tabular}{|L{\cw{0.197}{3}}|L{\cw{0.118}{3}}|L{\cw{0.685}{3}}|}
-  \hline
-  \rowcolor{headbg}
-  \textbf{Thành viên} & \textbf{MSSV} & \textbf{Đóng góp chính} \\\hline
-  Dương Lễ (đại diện) & 2470102 & Phần 1--2: giả thiết H1--H4, mô hình M1--M4, tính lồi và điều kiện tối ưu; nghiên cứu mô phỏng ban đầu V2.1; solver tham chiếu \\\hline
-  Minh Điềm & 2670269 & Phần 1--2: kiểm tra giả thiết trên số đo của case 20260003; biến thể M1U (hệ số cạnh bằng 1) để kiểm tra vai trò của trọng số cạnh \\\hline
-  Thái Ngọc Rạng & 2570785 & Mô hình STAR-GSR: loss Huber với bộ phạt bỏ xu thế phẳng, solver FISTA và Newton tập hoạt, chọn tham số theo case bằng trimmed LOO-CV; cài lại M1--M4 \\\hline
-  Trung Anh & 2670252 & Phần 3 cho M1: giải bằng Cholesky và Gradient Descent, phân tích số điều kiện; solver M1/M1U thuần Python dùng để đối chiếu \\\hline
-  Trần Anh Khoa & 2670309 & Phần 3--4: solver M1--M4 có chứng nhận KKT; các quy tắc chọn tham số (mức cố định trên TRAIN, GCV, LOO, CV); bộ mô phỏng dùng chung hiệu chỉnh theo số đo thật và cách chia TRAIN/TEST; tổng hợp báo cáo này \\\hline
-  thanhphan & 2670371 & Mô hình T-GMRF (loss Student-t, empirical Bayes); mô hình lai TK-GMRF và thực nghiệm chọn từng khâu; benchmark chung mọi mô hình; hai notebook nộp và file CSV \\\hline
-  \end{tabular}
-\end{table}   % bảng không đánh số
 
 \section*{Tóm tắt}
 \addcontentsline{toc}{section}{Tóm tắt}
 
 \begin{itemize}
 \item \textbf{Bài toán.} Ước lượng $\widehat{x}$ từ số đo nhiễu $y$ trên đồ thị cảm biến 32 đỉnh; bài được chấm bằng RMSE so với tín hiệu thật $x^{\star}$ mà giảng viên giữ kín. Vì không có $x^{\star}$, nhóm chọn mô hình trên mô phỏng có nhãn dựng trên chính 100 đồ thị được cấp, rồi kiểm tra lại trên số đo thật.
-\item \textbf{Các mô hình được so sánh.} Mô hình mốc M1--M4 (Dương Lễ), M1U (Minh Điềm), STAR-GSR (Thái Ngọc Rạng), T-GMRF và mô hình lai TK-GMRF (thanhphan), mỗi mô hình với một hoặc vài cách chọn tham số: mức cố định chọn trên TRAIN, GCV, LOO, CV, trimmed LOO-CV, empirical Bayes. Tổng cộng 20 cấu hình, cùng mốc không làm trơn.
+\item \textbf{Các mô hình được so sánh.} Mô hình mốc M1--M4, M1U, STAR-GSR, T-GMRF và mô hình lai TK-GMRF, mỗi mô hình với một hoặc vài cách chọn tham số: mức cố định chọn trên TRAIN, GCV, LOO, CV, trimmed LOO-CV, empirical Bayes. Tổng cộng 20 cấu hình, cùng mốc không làm trơn.
 \item \textbf{Phương pháp.} 1\,200 bài toán mô phỏng (100 đồ thị $\times$ 6 kịch bản $\times$ 2 lần lặp), tín hiệu sinh theo cơ chế được hiệu chỉnh để khớp semivariogram của số đo thật. 50 đồ thị TRAIN dùng để chọn mô hình và tham số; 50 đồ thị TEST chỉ dùng để báo cáo. Mọi mô hình chạy bằng mã gốc của người đề xuất trên cùng dữ liệu.
 \item \textbf{Kết quả.} Trên TEST, kịch bản chính S1+S2: TK-GMRF 0,327; kế tiếp là T-GMRF (0,405--0,408) và STAR-GSR (0,412); M3 0,437; M1 0,459; không làm trơn 0,962. TK-GMRF thấp nhất ở 5/6 kịch bản. Trên số đo thật (leave-one-out, 100 case), TK-GMRF cũng dự đoán số đo bị ẩn tốt nhất (0,666, so với 0,678 của STAR-GSR).
 \item \textbf{Quyết định.} Nhóm nộp TK-GMRF. Hai điểm yếu đã biết: tín hiệu có bước nhảy thật (kịch bản S6), và lợi thế trên tín hiệu thật có thể nhỏ hơn trên mô phỏng (Mục~\ref{sec:7}).
 \end{itemize}
 
-\textbf{Nguồn của báo cáo.} Mục~\ref{sec:1} và Mục~\ref{sec:2.1}--\ref{sec:2.3} giữ nội dung bản V2.7 của Dương Lễ (Mục 1--2), chỉ chỉnh nhẹ: thêm phần kiểm tra trên số đo của Minh Điềm và các giả thiết mà mô hình nộp dùng thêm, và chuyển đề nghị cũ của bản V2.7 thành bối cảnh cho các mô hình phát triển sau. Phần ``Mục 3--4 đề xuất tham khảo'' của bản V2.7 được thay bằng Mục~\ref{sec:3}--\ref{sec:6}, viết từ bài làm của từng thành viên và từ hai notebook nộp. Mọi con số ở Mục~\ref{sec:5}--\ref{sec:6} lấy từ các tệp kết quả trong repository của nhóm.
+\textbf{Nguồn của báo cáo.} Mục~\ref{sec:1} và Mục~\ref{sec:2.1}--\ref{sec:2.3} giữ nội dung bản V2.7 (Mục 1--2), chỉ chỉnh nhẹ: thêm phần kiểm tra trên số đo và các giả thiết mà mô hình nộp dùng thêm, và chuyển đề nghị cũ của bản V2.7 thành bối cảnh cho các mô hình phát triển sau. Phần ``Mục 3--4 đề xuất tham khảo'' của bản V2.7 được thay bằng Mục~\ref{sec:3}--\ref{sec:6}, viết từ bài làm của từng thành viên và từ hai notebook nộp. Mọi con số ở Mục~\ref{sec:5}--\ref{sec:6} lấy từ các tệp kết quả trong repository của nhóm.
 
 % ---------------------------------------------------------------------
 \clearpage
 \section{Giả thiết về tín hiệu, nhiễu và các đỉnh gần nhau}
 \label{sec:1}
-
-\emph{Mục~\ref{sec:1} và Mục~\ref{sec:2.1}--\ref{sec:2.3}: Dương Lễ (2470102), bản V2.7; phần kiểm tra trên số đo: Minh Điềm (2670269).}
 
 \textbf{Dữ kiện đề.} Mạng cảm biến là đồ thị vô hướng, liên thông, có trọng số $G = (V,E,W)$; biết $y$, tọa độ 2D và cạnh/trọng số. Có nhiễu đo và có thể có outlier. Tín hiệu thật $x^{\star}$ bị ẩn; $x$ là biến tối ưu, $\widehat{x}$ là nghiệm. Mục tiêu là ước lượng đủ $n$ giá trị, đúng thứ tự đỉnh $0,\ldots,n - 1$. Không tự suy ra cơ chế sinh nhiễu hay ý nghĩa vật lý của trọng số.
 
@@ -222,7 +187,7 @@
 
 \textbf{Giới hạn nhận dạng.} Với $y = (0, 6, 0)^{T}$, tín hiệu thật có thể là $(0, 0, 0)^{T}$ với nhiễu ở giữa, hoặc chính $y$ không nhiễu. Không thể phân biệt chắc chắn chỉ từ quan sát. Tính duy nhất của nghiệm mô hình không đồng nghĩa nhận dạng đúng tín hiệu thật.
 
-\textbf{Kiểm tra trên số đo (Minh Điềm).} Trên case 20260003 của nhóm, chênh lệch $|y_{i} - y_{j}|$ trung bình là 0,725 giữa hai đỉnh nối cạnh và 1,285 giữa hai đỉnh không nối cạnh: số đo gần nhau hơn trên cạnh, phù hợp H2. Kiểm tra này dùng $y$ có nhiễu nên chỉ là bằng chứng gián tiếp.
+\textbf{Kiểm tra trên số đo.} Trên case 20260003 của nhóm, chênh lệch $|y_{i} - y_{j}|$ trung bình là 0,725 giữa hai đỉnh nối cạnh và 1,285 giữa hai đỉnh không nối cạnh: số đo gần nhau hơn trên cạnh, phù hợp H2. Kiểm tra này dùng $y$ có nhiễu nên chỉ là bằng chứng gián tiếp.
 
 \textbf{Giả thiết bổ sung của mô hình nộp.} Các mô hình phát triển sau (Mục~\ref{sec:2.5}--\ref{sec:2.7}) làm rõ thêm ba điểm, và mô hình nộp TK-GMRF dùng cả ba. Chúng thu hẹp H1, H2 và H4 chứ không thay thế.
 
@@ -313,7 +278,7 @@ Nghiên cứu V2.1 dùng 16 đồ thị TRAIN và 16 đồ thị TEST khác nhau
 
 \begin{table}[H]
   \centering
-  \caption{Kết quả TEST của nghiên cứu V2.1 (96 tình huống, mô phỏng riêng của Dương Lễ).}
+  \caption{Kết quả TEST của nghiên cứu V2.1 (96 tình huống, mô phỏng riêng).}
   \label{tab:3}
   \tablestyle
   \begin{tabular}{|L{\cw{0.187}{5}}|R{\cw{0.162}{5}}|R{\cw{0.162}{5}}|R{\cw{0.162}{5}}|L{\cw{0.327}{5}}|}
@@ -337,9 +302,9 @@ Nghiên cứu V2.1 dùng 16 đồ thị TRAIN và 16 đồ thị TEST khác nhau
 
 Huber thắng L1 ở 65/96 tình huống; mức chênh lệch RMSE trung bình chỉ 0,0135. L1 tốt hơn khi có 5 outlier; L2 tốt hơn trong Gaussian mạnh; giữ $y$ thắng cả bốn mô hình trên toàn bộ 16 tình huống không trơn. Kết quả phụ thuộc thiết kế mô phỏng, lưới tham số và tỉ trọng kịch bản; Huber có thêm tham số nên được thử nhiều cấu hình hơn. Không kết luận ưu thế phổ quát, không coi các tham số TRAIN là tham số chính thức hay RMSE mô phỏng là điểm LMS.
 
-\textbf{Đề nghị của bản V2.7:} giữ M1 làm baseline; cân nhắc M3 nếu giả thiết nhiễu hỗn hợp hợp lý, M2 làm đối chứng; chỉ chốt objective, solver và tham số sau khi nhóm thống nhất. Từ đề nghị này, nhóm phát triển thêm các mô hình ở Mục~\ref{sec:2.4}--\ref{sec:2.7}, xây dựng một mô phỏng chung hiệu chỉnh theo số đo thật (Mục~\ref{sec:4}) và chốt mô hình nộp ở Mục~\ref{sec:6}. Chi tiết chứng minh, ví dụ tay, dữ liệu và mã tái lập của V2.1--V2.3 nằm trong thư mục đóng góp của Dương Lễ.
+\textbf{Đề nghị của bản V2.7:} giữ M1 làm baseline; cân nhắc M3 nếu giả thiết nhiễu hỗn hợp hợp lý, M2 làm đối chứng; chỉ chốt objective, solver và tham số sau khi nhóm thống nhất. Từ đề nghị này, nhóm phát triển thêm các mô hình ở Mục~\ref{sec:2.4}--\ref{sec:2.7}, xây dựng một mô phỏng chung hiệu chỉnh theo số đo thật (Mục~\ref{sec:4}) và chốt mô hình nộp ở Mục~\ref{sec:6}. Chi tiết chứng minh, ví dụ tay, dữ liệu và mã tái lập của V2.1--V2.3 nằm trong repository của nhóm.
 
-\subsection{M1U --- M1 với hệ số cạnh bằng 1 (Minh Điềm)}
+\subsection{M1U --- M1 với hệ số cạnh bằng 1}
 \label{sec:2.4}
 
 Cùng công thức M1 nhưng mọi cạnh có hệ số 1:
@@ -350,7 +315,7 @@ J_{1U}(x) = \frac{1}{2}\left\| x - y \right\|_{2}^{2} + \frac{\lambda}{2}x^{\top
 
 so với $L_{W} = B^{\top}\operatorname{diag}(w)B$ của M1. Nghiệm duy nhất thỏa $(I + \lambda L_{0})\widehat{x} = y$. M1U không phải ứng viên nộp mà là đối chứng cho giả thiết H3: nếu ở cùng $\lambda$ M1 tốt hơn M1U thì dùng trọng số nguồn có ích. Trên case 20260003, thứ tự trọng số đảo ngược hoàn toàn thứ tự độ dài cạnh (Spearman $-$1,000) nhưng gần như không tương quan với chênh lệch số đo trên cạnh ($-$0,039), nên câu hỏi này phải trả lời bằng thực nghiệm (Mục~\ref{sec:5.1}).
 
-\subsection{STAR-GSR --- Huber với bộ phạt bỏ xu thế phẳng (Thái Ngọc Rạng)}
+\subsection{STAR-GSR --- Huber với bộ phạt bỏ xu thế phẳng}
 \label{sec:2.5}
 
 Mô hình dựa trên tài liệu môn học về khôi phục tín hiệu trên đồ thị. Gọi $P \in \mathbb{R}^{n \times 2}$ là ma trận tọa độ đỉnh đã trừ trung bình, với hai cột $\xi$, $\eta$. Đặt
@@ -377,7 +342,7 @@ với $\rho_{\delta}$ là hàm Huber của M3. $\gamma = 1$ cho lại M3; $\gamm
 
 \textbf{Chọn tham số theo từng case.} $(\lambda,\delta,\gamma)$ chọn trên lưới $\gamma \in \{ 0;\, 0{,}15;\, 0{,}35;\, 1\}$, 11 giá trị $\lambda$ từ 0,1 đến 25 và $\delta \in \{ 1;\, 1{,}345;\, 1{,}85\} \cdot \widehat{\sigma}$, bằng trimmed LOO-CV. Tại nghiệm Huber, $(W + \lambda R_{\gamma})\widehat{x} = Wy$ với $W = \operatorname{diag}(\min(1,\delta/|r_{i}|))$; coi $W$ cố định, sai số bỏ-một-đỉnh là $e_{i} = (y_{i} - {\widehat{x}}_{i})/(1 - S_{ii})$ với $S = (W + \lambda R_{\gamma})^{- 1}W$. Điểm của một cấu hình là trung bình $e_{i}^{2}$ sau khi bỏ 4 giá trị lớn nhất (12,5\% của 32 đỉnh), để chính outlier không quyết định tham số.
 
-\subsection{T-GMRF --- loss Student-t và empirical Bayes (thanhphan)}
+\subsection{T-GMRF --- loss Student-t và empirical Bayes}
 \label{sec:2.6}
 
 \textbf{Mô hình xác suất.}
@@ -392,7 +357,7 @@ y_{i} \mid x_{i} \sim t_{\nu}(x_{i},\sigma^{2}),\quad\quad p(x \mid \tau) \propt
 \item \textbf{Tham số theo từng case.} $(\lambda,\sigma)$ ước lượng bằng empirical Bayes (cực đại likelihood biên, xấp xỉ biến phân), với hyperprior $\log(\lambda q) \sim \mathcal{N}(0, 1)$; $q$ là trung bình nhân các trị riêng dương của bộ phạt, để $\lambda q$ có cùng ý nghĩa trên mọi đồ thị (\Sorbye{} và Rue, 2014). Không có hyperprior, khoảng 65/1\,200 lần chạy kết thúc ở biên của lưới. $\nu = 4$ và độ rộng $s = 1$ chọn trên TRAIN.
 \end{itemize}
 
-\subsection{TK-GMRF --- mô hình lai được chọn nộp (thanhphan)}
+\subsection{TK-GMRF --- mô hình lai được chọn nộp}
 \label{sec:2.7}
 
 Benchmark chung cho thấy không bài làm nào tốt nhất ở cả ba khâu của bài toán: loss, bộ phạt và cách chọn mức làm trơn. TK-GMRF ghép phần tốt nhất của từng khâu; mỗi khâu được chọn trên TRAIN (Mục~\ref{sec:5.4}).
@@ -444,7 +409,7 @@ với $S_{ii}$ là phương sai hậu nghiệm tại đỉnh $i$. Bỏ $S_{ii}$ 
 
 \begin{table}[H]
   \centering
-  \caption{Các họ mô hình của nhóm. Với M1--M3, Trần Anh Khoa còn thử các luật chọn $\lambda$ theo từng case (GCV, LOO, CV); Mục~\ref{sec:4.5} liệt kê đủ các cấu hình.}
+  \caption{Các họ mô hình của nhóm. Với M1--M3, nhóm còn thử các luật chọn $\lambda$ theo từng case (GCV, LOO, CV); Mục~\ref{sec:4.5} liệt kê đủ các cấu hình.}
   \label{tab:5}
   \tablestyle
   \begin{tabular}{|L{\cw{0.170}{5}}|L{\cw{0.170}{5}}|L{\cw{0.220}{5}}|L{\cw{0.280}{5}}|L{\cw{0.160}{5}}|}
@@ -486,22 +451,22 @@ Mỗi mô hình được giải bằng solver của người đề xuất hoặc
   \end{tabular}
 \end{table}
 
-\subsection{M1 và M1U (Trung Anh, Trần Anh Khoa)}
+\subsection{M1 và M1U}
 \label{sec:3.1}
 
 Hessian $H = I + \lambda L$ đối xứng xác định dương nên hệ được giải bằng Cholesky, không lấy nghịch đảo. Số điều kiện $\kappa_{2}(H) = 1 + \lambda\mu_{n}$ với $\mu_{n}$ là trị riêng lớn nhất của $L$. Trên case 20260003 với $L_{W}$, $\mu_{n} = 7{,}976$ nên tại $\lambda = 0{,}5$ có $\kappa_{2}(H) = 4{,}988$: hệ có điều kiện số rất tốt, phần dư tương đối của giải trực tiếp cỡ $10^{- 16}$. Gradient Descent với bước $1/\lambda_{\max}(H)$ cần 67 vòng để đạt $\left\| \nabla J \right\|_{\infty} \leq 10^{- 8}$ và cho nghiệm lệch nghiệm Cholesky $7{,}4 \cdot 10^{- 9}$. Với đồ thị lớn và thưa, có thể thay Cholesky bằng Conjugate Gradient, mỗi vòng $O(n + |E|)$.
 
-\subsection{M2, M3, M4 (Trần Anh Khoa)}
+\subsection{M2, M3, M4}
 \label{sec:3.2}
 
 M3 được giải bằng IRLS (majorize--minimize): mỗi vòng giải một hệ tuyến tính có trọng số và không làm tăng $J_{3}$. M2 và M4 được giải bằng ADMM dạng scaled (Boyd và cộng sự, 2011); vì soft-threshold cho ra số 0 chính xác, cấu trúc nghiệm đọc được từ ADMM, và bước polish giải lại đúng trên cấu trúc đó. Mọi solver trả về một \textbf{chứng nhận KKT} tính chỉ từ $\widehat{x}$, không dùng biến nội bộ của thuật toán. Vì bốn bài toán lồi, chứng nhận gần 0 nghĩa là $\widehat{x}$ là nghiệm toàn cục; \code{converged} chỉ đúng khi chứng nhận $\leq 10^{- 8}$, còn chạm giới hạn vòng lặp không được coi là hội tụ. Một phát hiện bổ sung cho Mục~\ref{sec:2.2}: nghiệm M2 có thể không duy nhất. Với case 20260016 và $\lambda = 10$, không đỉnh nào có ${\widehat{x}}_{i} = y_{i}$; khi đó điều kiện tối ưu chỉ xác định $\widehat{x}$ sai khác một hằng số.
 
-\subsection{STAR-GSR (Thái Ngọc Rạng)}
+\subsection{STAR-GSR}
 \label{sec:3.3}
 
 Phân rã phổ $R_{\gamma} = U\operatorname{diag}(d)U^{\top}$ một lần cho mỗi $\gamma$. Viết Huber dưới dạng $\min_{s}\,\frac{1}{2}\left\| y - x - s \right\|^{2} + \delta\left\| s \right\|_{1}$ và khử $x$, bài toán theo biến outlier $s$ có gradient Lipschitz $\leq 1$, nên FISTA chạy với bước 1. Sau đó, Newton tập hoạt giải đúng hệ trên tập inlier $\{|x_{i} - y_{i}| \leq \delta\}$ bằng Cholesky; nếu bước Newton không được nhận thì làm một bước MM/IRLS, luôn không làm tăng $J$. \code{converged} chỉ đúng khi $\left\| \nabla J(\widehat{x}) \right\|_{\infty}$ dưới một ngưỡng tương đối theo $\delta$ cộng sai số làm tròn; ngưỡng không tỉ lệ theo $\left\| y \right\|_{\infty}$, nên một outlier rất lớn không nới lỏng được chứng nhận.
 
-\subsection{T-GMRF và TK-GMRF: variational EM (thanhphan)}
+\subsection{T-GMRF và TK-GMRF: variational EM}
 \label{sec:3.4}
 
 Xấp xỉ hậu nghiệm bằng $q(x)\, q(u)$ với $q(x) = \mathcal{N}(m,S)$ và $q(u_{i})$ là phân phối Gamma (Tipping và Lawrence, 2005). Hàm được cực đại là cận dưới của log-likelihood biên (ELBO) cộng log hyperprior. Thuật toán lặp hai bước:
@@ -517,8 +482,8 @@ Mỗi bước không làm giảm hàm mục tiêu. Thuật toán khởi đầu t
 \label{sec:3.5}
 
 \begin{itemize}
-\item \textbf{Cùng mô hình, cùng nghiệm.} Ở 9 cấu hình (M1, M1U, M2, M3, M4 với tham số của Dương Lễ và của Khoa), nghiệm từ các cài đặt độc lập của Dương Lễ, Khoa, Rạng và Trung Anh lệch nhau nhiều nhất $2{,}9 \cdot 10^{- 6}$ (M2, ADMM); với M1 và M1U lệch dưới $10^{- 13}$.
-\item \textbf{Tái lập kết quả đã lưu.} RMSE từng mô phỏng trong benchmark chung khớp kết quả đã lưu của Khoa và thanhphan ở 20 phép so sánh, lệch lớn nhất $1{,}2 \cdot 10^{- 8}$ (file dữ liệu lưu 10 chữ số).
+\item \textbf{Cùng mô hình, cùng nghiệm.} Ở 9 cấu hình (M1, M1U, M2, M3, M4 với tham số V2.1 và tham số TRAIN), nghiệm từ các cài đặt độc lập của bốn thành viên lệch nhau nhiều nhất $2{,}9 \cdot 10^{- 6}$ (M2, ADMM); với M1 và M1U lệch dưới $10^{- 13}$.
+\item \textbf{Tái lập kết quả đã lưu.} RMSE từng mô phỏng trong benchmark chung khớp kết quả đã lưu của các thành viên ở 20 phép so sánh, lệch lớn nhất $1{,}2 \cdot 10^{- 8}$ (file dữ liệu lưu 10 chữ số).
 \item \textbf{Mô hình lai chứa T-GMRF.} Với bộ phạt $\left\| Lx \right\|^{2}$ và tâm $c = 1$, mã TK-GMRF cho đúng nghiệm của gói T-GMRF (lệch dưới $10^{- 8}$ trên 5 case).
 \item \textbf{Notebook nộp.} Code độc lập ở Mục VII của notebook nộp cho cùng nghiệm với gói \code{hybrid\_gsr} trên cả 100 case (lệch lớn nhất $1{,}2 \cdot 10^{- 8}$). Notebook thực nghiệm cài lại gọn 4 mô hình và khớp benchmark chung trên 2\,400 giá trị RMSE (lệch lớn nhất $1{,}4 \cdot 10^{- 8}$).
 \item \textbf{Hội tụ.} Mọi phương pháp đạt tiêu chí dừng của tác giả trên cả 600 mô phỏng TEST; TK-GMRF hội tụ trên cả 1\,200 mô phỏng và 100 case thật.
@@ -542,7 +507,7 @@ Case thật không có $x^{\star}$, nên RMSE chỉ tính được trên tín hi
 \item kiểm tra độc lập với mô phỏng trên số đo thật bằng leave-one-out.
 \end{enumerate}
 
-\subsection{Sinh tín hiệu và nhiễu (Trần Anh Khoa)}
+\subsection{Sinh tín hiệu và nhiễu}
 \label{sec:4.2}
 
 Trên tọa độ $p_{i}$ của từng đồ thị thật, tín hiệu thật được sinh là một mặt phẳng cộng ba ``bướu'' Gauss:
@@ -604,12 +569,12 @@ Tiêu chí chọn trên TRAIN là RMSE trung bình trên kịch bản chính S1+
   \hline
   \rowcolor{headbg}
   \textbf{Phương pháp} & \textbf{Tham số được chọn thế nào} & \textbf{Dữ liệu dùng để chọn} \\\hline
-  M1, M1U, M2, M3, M4 (Khoa) & một mức $\lambda$ (và $\delta$) cố định trên lưới 14 giá trị $\lambda \in \lbrack 0{,}02;\, 12\rbrack$, $\delta \in \{ 0{,}25;0{,}5;1;1{,}5\}$ & TRAIN \\\hline
-  M1--M4 (Dương Lễ) & $\lambda = 0{,}5$ (M3: $\lambda = 0{,}2$, $\delta = 0{,}5$) & TRAIN của nghiên cứu V2.1 (mô phỏng khác) \\\hline
-  M1, M1U, M2, M3 theo case (Khoa) & GCV, LOO, CV che đỉnh 8 phần (M3: $\delta = 1{,}345\widehat{\sigma}$) & chỉ $y$ của từng bài toán \\\hline
-  STAR-GSR, Huber + L (Rạng) & $(\lambda,\delta,\gamma)$ theo case bằng trimmed LOO-CV trên lưới đặt trước (Huber + L: $\gamma = 1$) & chỉ $y$ \\\hline
-  T-GMRF (thanhphan) & $(\lambda,\sigma)$ theo case bằng empirical Bayes; $\nu$ và $s$ chọn trên TRAIN. Bản ablation: $\lambda q = 4$ cố định, chọn trên TRAIN & $y$; TRAIN \\\hline
-  TK-GMRF (thanhphan) & bộ phạt, loss và cách chọn $\lambda$ chọn lần lượt trên TRAIN (Mục~\ref{sec:5.4}); sau đó $\lambda$ theo case bằng empirical Bayes & TRAIN; $y$ \\\hline
+  M1, M1U, M2, M3, M4 & một mức $\lambda$ (và $\delta$) cố định trên lưới 14 giá trị $\lambda \in \lbrack 0{,}02;\, 12\rbrack$, $\delta \in \{ 0{,}25;0{,}5;1;1{,}5\}$ & TRAIN \\\hline
+  M1--M4 (V2.1) & $\lambda = 0{,}5$ (M3: $\lambda = 0{,}2$, $\delta = 0{,}5$) & TRAIN của nghiên cứu V2.1 (mô phỏng khác) \\\hline
+  M1, M1U, M2, M3 theo case & GCV, LOO, CV che đỉnh 8 phần (M3: $\delta = 1{,}345\widehat{\sigma}$) & chỉ $y$ của từng bài toán \\\hline
+  STAR-GSR, Huber + L & $(\lambda,\delta,\gamma)$ theo case bằng trimmed LOO-CV trên lưới đặt trước (Huber + L: $\gamma = 1$) & chỉ $y$ \\\hline
+  T-GMRF & $(\lambda,\sigma)$ theo case bằng empirical Bayes; $\nu$ và $s$ chọn trên TRAIN. Bản ablation: $\lambda q = 4$ cố định, chọn trên TRAIN & $y$; TRAIN \\\hline
+  TK-GMRF & bộ phạt, loss và cách chọn $\lambda$ chọn lần lượt trên TRAIN (Mục~\ref{sec:5.4}); sau đó $\lambda$ theo case bằng empirical Bayes & TRAIN; $y$ \\\hline
   \end{tabular}
 \end{table}
 
@@ -637,7 +602,7 @@ Phép kiểm này không dùng tín hiệu mô phỏng. Với mỗi case thật,
 
 {\tablestyle\renewcommand{\arraystretch}{1.12}\setlength{\extrarowheight}{2pt}%  gọn hơn để cả 21 hàng nằm trên một trang
 \begin{longtable}{|R{\cw{0.045}{6}}|L{\cw{0.215}{6}}|L{\cw{0.350}{6}}|R{\cw{0.100}{6}}|R{\cw{0.205}{6}}|R{\cw{0.085}{6}}|}
-  \caption{RMSE trung bình trên TEST của mọi cấu hình, xếp theo kịch bản chính. ``Hiệu'' là trung bình hiệu ghép cặp (mô hình trừ TK-GMRF) trên S1+S2 $\pm$ sai số chuẩn (tính theo 50 đồ thị TEST); dương nghĩa là TK-GMRF tốt hơn. M4 của Dương Lễ và của Khoa cùng $\lambda = 0{,}5$ nên gộp một hàng.}\label{tab:9}\\
+  \caption{RMSE trung bình trên TEST của mọi cấu hình, xếp theo kịch bản chính. ``Hiệu'' là trung bình hiệu ghép cặp (mô hình trừ TK-GMRF) trên S1+S2 $\pm$ sai số chuẩn (tính theo 50 đồ thị TEST); dương nghĩa là TK-GMRF tốt hơn. M4 với tham số V2.1 và tham số TRAIN cùng $\lambda = 0{,}5$ nên gộp một hàng.}\label{tab:9}\\
   \hline
   \rowcolor{headbg}
   \textbf{\#} & \textbf{Mô hình} & \textbf{Tham số / cách chọn} & \textbf{S1+S2} & \textbf{Hiệu so với TK-GMRF} & \textbf{Cả 6} \\\hline
@@ -678,10 +643,10 @@ Phép kiểm này không dùng tín hiệu mô phỏng. Với mỗi case thật,
 
 \begin{itemize}
 \item \textbf{TK-GMRF thấp nhất} trên kịch bản chính (0,327) và trên cả 6 kịch bản (0,420). Nhóm kế tiếp là hai biến thể T-GMRF (0,405, 0,408) và STAR-GSR (0,412), cách TK-GMRF khoảng 0,08.
-\item \textbf{Chọn tham số trên mô phỏng hiệu chỉnh có ích.} Cùng mô hình, tham số TRAIN của Khoa tốt hơn tham số V2.1: M3 0,437 so với 0,486, M1 0,459 so với 0,477, M2 0,475 so với 0,515.
+\item \textbf{Chọn tham số trên mô phỏng hiệu chỉnh có ích.} Cùng mô hình, tham số chọn trên TRAIN tốt hơn tham số V2.1: M3 0,437 so với 0,486, M1 0,459 so với 0,477, M2 0,475 so với 0,515.
 \item \textbf{Trọng số cạnh có ích (H3):} ở cùng $\lambda = 0{,}75$, M1 cho 0,459, M1U cho 0,474.
 \item \textbf{Chọn} $\lambda$ \textbf{riêng từng case bằng GCV, LOO hoặc CV kém một mức cố định chọn trên TRAIN} 0,15--0,18 trên cùng mô hình. Với 32 đỉnh, các luật này hay chọn $\lambda$ quá nhỏ: ở khoảng một phần tư số bài toán chúng chọn giá trị nhỏ nhất của lưới, gần như không làm trơn.
-\item \textbf{Phần lợi của STAR-GSR đến từ bộ phạt, không từ LOO-CV:} cùng luật trimmed LOO-CV của Rạng nhưng với $\gamma = 1$ (Huber + L) chỉ được 0,525, kém M3 với mức cố định (0,437).
+\item \textbf{Phần lợi của STAR-GSR đến từ bộ phạt, không từ LOO-CV:} cùng luật trimmed LOO-CV của STAR-GSR nhưng với $\gamma = 1$ (Huber + L) chỉ được 0,525, kém M3 với mức cố định (0,437).
 \end{itemize}
 
 \subsection{Theo kịch bản}
@@ -710,7 +675,7 @@ Phép kiểm này không dùng tín hiệu mô phỏng. Với mỗi case thật,
 
 \begin{itemize}
 \item TK-GMRF thấp nhất ở S1--S5, kể cả khi có 5 outlier (S3: 0,409 so với 0,457 của STAR-GSR) và khi nhiễu thấp (S4: 0,206 so với 0,215).
-\item \textbf{S6 (bước nhảy thật) là điểm yếu:} TK-GMRF cho 0,757, kém T-GMRF (0,695), M3 (0,718), STAR-GSR (0,735) và M1 (0,744). Mô hình làm trơn mạnh hơn và nhòe bước nhảy ở các đỉnh sát biên. Thấp nhất ở S6 trong mọi cấu hình là M3 với tham số V2.1 của Dương Lễ (0,691).
+\item \textbf{S6 (bước nhảy thật) là điểm yếu:} TK-GMRF cho 0,757, kém T-GMRF (0,695), M3 (0,718), STAR-GSR (0,735) và M1 (0,744). Mô hình làm trơn mạnh hơn và nhòe bước nhảy ở các đỉnh sát biên. Thấp nhất ở S6 trong mọi cấu hình là M3 với tham số V2.1 (0,691).
 \end{itemize}
 
 \subsection{So sánh ghép cặp với TK-GMRF}
@@ -768,7 +733,7 @@ Mỗi khâu chỉ đổi một thứ và giữ nguyên phần còn lại; mỗi 
 
 \begin{table}[H]
   \centering
-  \caption{Khâu B, loss (bộ phạt $K$). Huber dùng solver IRLS của Rạng. \textbf{Đậm} là phương án được chọn.}
+  \caption{Khâu B, loss (bộ phạt $K$). Huber dùng solver IRLS. \textbf{Đậm} là phương án được chọn.}
   \label{tab:13}
   \tablestyle
   \begin{tabular}{|L{\cw{0.200}{5}}|R{\cw{0.200}{5}}|R{\cw{0.200}{5}}|R{\cw{0.200}{5}}|R{\cw{0.200}{5}}|}
@@ -813,7 +778,7 @@ Mỗi khâu chỉ đổi một thứ và giữ nguyên phần còn lại; mỗi 
   mức cố định $\lambda q = 4$ & 0,352 & 0,428 & 0,341 \\\hline
   mức cố định $\lambda q = 3$ & 0,364 & 0,432 & 0,353 \\\hline
   EB, tâm $c = 1$, $s = 1$ & 0,378 & 0,434 & 0,369 \\\hline
-  Huber + trimmed LOO-CV theo case (luật của Rạng) & 0,390 & 0,454 & 0,377 \\\hline
+  Huber + trimmed LOO-CV theo case (luật của STAR-GSR) & 0,390 & 0,454 & 0,377 \\\hline
   EB, không hyperprior & 0,399 & 0,509 & 0,359 \\\hline
   EB, tâm $c = 1$, $s = 0{,}5$ & 0,427 & 0,469 & 0,418 \\\hline
 \end{longtable}}
@@ -828,7 +793,7 @@ Mỗi khâu chỉ đổi một thứ và giữ nguyên phần còn lại; mỗi 
 \begin{itemize}
 \item \textbf{Bộ phạt là thay đổi có tác dụng lớn nhất.} Từ $x^{\top}Lx$ sang $x^{\top}Kx$, RMSE TRAIN giảm từ 0,443 xuống 0,341; từ $\left\| Lx \right\|^{2}$ sang $K$ giảm từ 0,408 xuống 0,341. Khi đã bỏ xu thế phẳng, trọng số cạnh gần như không còn tác dụng ($K$ 0,341, $K_{0}$ 0,342), dù với Laplacian thường thì có ($L_{W}$ 0,443, $L_{0}$ 0,456). Trộn lại một phần $L$ như $R_{\gamma}$ làm kết quả kém dần theo $\gamma$.
 \item \textbf{Loss kháng outlier tốt hơn Gauss} 0,020 trên S1+S2 và 0,055 trên cả 6 kịch bản. Student-t $\nu = 4$, $\nu = 6$ và Huber $\delta = 1$, $\delta = 1{,}5$ hòa nhau trên S1+S2; Student-t $\nu = 4$ được chọn vì thấp nhất trên cả 6 kịch bản. Trên TEST, Huber $\delta = 1{,}5$ thấp hơn một chút (0,324 so với 0,328), nhưng TEST không được dùng để chọn và chênh lệch nằm trong mức hòa.
-\item \textbf{Neo mức làm trơn vào TRAIN là phần quyết định của khâu C.} Ước lượng $\lambda$ theo case quanh tâm 1 (hyperprior của T-GMRF gốc) cho 0,378, không hyperprior cho 0,399, luật trimmed LOO-CV của Rạng trên cùng bộ phạt $K$ cho 0,390; mức cố định $\lambda q = 8$ cho 0,341. Empirical Bayes quanh tâm 8 tốt hơn mức cố định một chút: hiệu ghép cặp $-$0,0027 $\pm$ 0,0009 trên TRAIN và $-$0,0013 $\pm$ 0,0007 trên TEST (S1+S2), cùng dấu.
+\item \textbf{Neo mức làm trơn vào TRAIN là phần quyết định của khâu C.} Ước lượng $\lambda$ theo case quanh tâm 1 (hyperprior của T-GMRF gốc) cho 0,378, không hyperprior cho 0,399, luật trimmed LOO-CV của STAR-GSR trên cùng bộ phạt $K$ cho 0,390; mức cố định $\lambda q = 8$ cho 0,341. Empirical Bayes quanh tâm 8 tốt hơn mức cố định một chút: hiệu ghép cặp $-$0,0027 $\pm$ 0,0009 trên TRAIN và $-$0,0013 $\pm$ 0,0007 trên TEST (S1+S2), cùng dấu.
 \item \textbf{Chọn lần lượt A $\to$ B $\to$ C} và tìm đồng thời trên toàn lưới bộ phạt $\times$ loss $\times$ $\lambda q$ cho cùng một tổ hợp ($K$, Student-t $\nu = 4$, $\lambda q = 8$).
 \end{itemize}
 

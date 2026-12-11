@@ -1,0 +1,4 @@
+# Kiểm thử và chạy notebook tự động
+pytest
+nbformat
+nbclient

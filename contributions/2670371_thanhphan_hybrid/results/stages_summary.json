@@ -1,0 +1,381 @@
+{
+  "data": "contributions/2670309_tran_anh_khoa/results/simulated_data.csv.gz",
+  "criterion": "mean RMSE on TRAIN, scenarios S1+S2; options within 0.001 of the best are tied and ranked by the mean RMSE on TRAIN over all six scenarios",
+  "simulations": 1200,
+  "repo_commit": "c48ebba84c56b8be62b3ba5c87ce995bcaef95ed",
+  "stage_A_penalty": {
+    "fixed": "Student-t ν=4, λq chosen on TRAIN per penalty",
+    "chosen": "K",
+    "table": [
+      {
+        "penalty": "K",
+        "lam_scaled": 8.0,
+        "TRAIN_MAIN": 0.341438,
+        "TEST_MAIN": 0.327823,
+        "TRAIN_ALL": 0.433219,
+        "TEST_ALL": 0.421211,
+        "not_converged": 0.0,
+        "from": "Rạng (STAR, γ=0)"
+      },
+      {
+        "penalty": "K0",
+        "lam_scaled": 8.0,
+        "TRAIN_MAIN": 0.342455,
+        "TEST_MAIN": 0.328849,
+        "TRAIN_ALL": 0.43519,
+        "TEST_ALL": 0.423019,
+        "not_converged": 0.0,
+        "from": "ghép: K trên L0"
+      },
+      {
+        "penalty": "K2",
+        "lam_scaled": 32.0,
+        "TRAIN_MAIN": 0.351863,
+        "TEST_MAIN": 0.340384,
+        "TRAIN_ALL": 0.445245,
+        "TEST_ALL": 0.433259,
+        "not_converged": 0.0,
+        "from": "ghép: bỏ xu thế trên L²"
+      },
+      {
+        "penalty": "R0.15",
+        "lam_scaled": 4.0,
+        "TRAIN_MAIN": 0.354271,
+        "TEST_MAIN": 0.339421,
+        "TRAIN_ALL": 0.436767,
+        "TEST_ALL": 0.424495,
+        "not_converged": 0.0,
+        "from": "Rạng (STAR, γ=0.15)"
+      },
+      {
+        "penalty": "R0.35",
+        "lam_scaled": 2.0,
+        "TRAIN_MAIN": 0.387045,
+        "TEST_MAIN": 0.375577,
+        "TRAIN_ALL": 0.450864,
+        "TEST_ALL": 0.442524,
+        "not_converged": 0.0,
+        "from": "Rạng (STAR, γ=0.35)"
+      },
+      {
+        "penalty": "L2",
+        "lam_scaled": 4.0,
+        "TRAIN_MAIN": 0.407621,
+        "TEST_MAIN": 0.404914,
+        "TRAIN_ALL": 0.482792,
+        "TEST_ALL": 0.473838,
+        "not_converged": 0.0,
+        "from": "thanhphan (T-GMRF)"
+      },
+      {
+        "penalty": "L",
+        "lam_scaled": 2.0,
+        "TRAIN_MAIN": 0.442769,
+        "TEST_MAIN": 0.434392,
+        "TRAIN_ALL": 0.510411,
+        "TEST_ALL": 0.501998,
+        "not_converged": 0.0,
+        "from": "Dương Lễ (M1)"
+      },
+      {
+        "penalty": "L0",
+        "lam_scaled": 2.0,
+        "TRAIN_MAIN": 0.455993,
+        "TEST_MAIN": 0.449163,
+        "TRAIN_ALL": 0.524786,
+        "TEST_ALL": 0.516625,
+        "not_converged": 0.0,
+        "from": "Minh Điềm (M1U)"
+      }
+    ]
+  },
+  "stage_B_fidelity": {
+    "fixed": "penalty K, λq (δ) chosen on TRAIN per fidelity",
+    "chosen": "Student-t ν=4",
+    "table": [
+      {
+        "fidelity": "Student-t ν=4",
+        "lam_scaled": 8.0,
+        "TRAIN_MAIN": 0.341438,
+        "TEST_MAIN": 0.327823,
+        "TRAIN_ALL": 0.433219,
+        "TEST_ALL": 0.421211,
+        "not_converged": 0.0
+      },
+      {
+        "fidelity": "Student-t ν=6",
+        "lam_scaled": 8.0,
+        "TRAIN_MAIN": 0.341727,
+        "TEST_MAIN": 0.327519,
+        "TRAIN_ALL": 0.435554,
+        "TEST_ALL": 0.423608,
+        "not_converged": 0.0
+      },
+      {
+        "fidelity": "Huber δ=1",
+        "lam_scaled": 8.0,
+        "TRAIN_MAIN": 0.341374,
+        "TEST_MAIN": 0.326676,
+        "TRAIN_ALL": 0.437168,
+        "TEST_ALL": 0.424922,
+        "not_converged": 0.0
+      },
+      {
+        "fidelity": "Huber δ=1.5",
+        "lam_scaled": 16.0,
+        "TRAIN_MAIN": 0.341401,
+        "TEST_MAIN": 0.324262,
+        "TRAIN_ALL": 0.452123,
+        "TEST_ALL": 0.437306,
+        "not_converged": 0.0
+      },
+      {
+        "fidelity": "Student-t ν=3",
+        "lam_scaled": 8.0,
+        "TRAIN_MAIN": 0.343721,
+        "TEST_MAIN": 0.32998,
+        "TRAIN_ALL": 0.434529,
+        "TEST_ALL": 0.422285,
+        "not_converged": 0.0
+      },
+      {
+        "fidelity": "Student-t ν=10",
+        "lam_scaled": 16.0,
+        "TRAIN_MAIN": 0.344078,
+        "TEST_MAIN": 0.327387,
+        "TRAIN_ALL": 0.452357,
+        "TEST_ALL": 0.438027,
+        "not_converged": 0.0
+      },
+      {
+        "fidelity": "Student-t ν=2",
+        "lam_scaled": 8.0,
+        "TRAIN_MAIN": 0.351433,
+        "TEST_MAIN": 0.336605,
+        "TRAIN_ALL": 0.441637,
+        "TEST_ALL": 0.429102,
+        "not_converged": 0.0
+      },
+      {
+        "fidelity": "Huber δ=0.5",
+        "lam_scaled": 8.0,
+        "TRAIN_MAIN": 0.351491,
+        "TEST_MAIN": 0.336819,
+        "TRAIN_ALL": 0.450267,
+        "TEST_ALL": 0.43736,
+        "not_converged": 0.0
+      },
+      {
+        "fidelity": "Gauss",
+        "lam_scaled": 16.0,
+        "TRAIN_MAIN": 0.36163,
+        "TEST_MAIN": 0.344139,
+        "TRAIN_ALL": 0.488527,
+        "TEST_ALL": 0.472626,
+        "not_converged": 0.0
+      }
+    ]
+  },
+  "stage_C_parameter": {
+    "fixed": "penalty K, Student-t ν=4",
+    "chosen": "EB theo case, sd=1, tâm TRAIN (8)",
+    "table": [
+      {
+        "rule": "EB theo case, sd=1, tâm TRAIN (8)",
+        "TRAIN_MAIN": 0.3387454579328527,
+        "TEST_MAIN": 0.32656697754580705,
+        "TRAIN_ALL": 0.43083677025578965,
+        "TEST_ALL": 0.4197754961896337,
+        "not_converged": 0.0
+      },
+      {
+        "rule": "EB theo case, sd=2, tâm TRAIN (8)",
+        "TRAIN_MAIN": 0.33876472605025404,
+        "TEST_MAIN": 0.3278666116155739,
+        "TRAIN_ALL": 0.43151037677969145,
+        "TEST_ALL": 0.42191166391862817,
+        "not_converged": 0.0
+      },
+      {
+        "rule": "EB theo case, sd=0.5, tâm TRAIN (8)",
+        "TRAIN_MAIN": 0.3404378678918967,
+        "TEST_MAIN": 0.327184042423567,
+        "TRAIN_ALL": 0.43233931460872327,
+        "TEST_ALL": 0.4205452620424767,
+        "not_converged": 0.0
+      },
+      {
+        "rule": "cố định λq=10",
+        "TRAIN_MAIN": 0.34123612035227274,
+        "TEST_MAIN": 0.3269522226873605,
+        "TRAIN_ALL": 0.43692444185376134,
+        "TEST_ALL": 0.4241524204335455,
+        "not_converged": 0.0
+      },
+      {
+        "rule": "cố định λq=8",
+        "TRAIN_MAIN": 0.341437887685018,
+        "TEST_MAIN": 0.32782304273576507,
+        "TRAIN_ALL": 0.43321883625003266,
+        "TEST_ALL": 0.4212111544304285,
+        "not_converged": 0.0
+      },
+      {
+        "rule": "cố định λq=12",
+        "TRAIN_MAIN": 0.34175452545652674,
+        "TEST_MAIN": 0.32697330246575057,
+        "TRAIN_ALL": 0.440232432423767,
+        "TEST_ALL": 0.42691935335206066,
+        "not_converged": 0.0
+      },
+      {
+        "rule": "cố định λq=16",
+        "TRAIN_MAIN": 0.34339813594762214,
+        "TEST_MAIN": 0.32794277165539787,
+        "TRAIN_ALL": 0.44559750753178007,
+        "TEST_ALL": 0.4315825912030619,
+        "not_converged": 0.0
+      },
+      {
+        "rule": "cố định λq=6",
+        "TRAIN_MAIN": 0.34362954504057436,
+        "TEST_MAIN": 0.3309429940384986,
+        "TRAIN_ALL": 0.42953179690691456,
+        "TEST_ALL": 0.41866675578545554,
+        "not_converged": 0.0
+      },
+      {
+        "rule": "cố định λq=20",
+        "TRAIN_MAIN": 0.34508591880574074,
+        "TEST_MAIN": 0.32920976403509106,
+        "TRAIN_ALL": 0.44965584209080806,
+        "TEST_ALL": 0.43521904423363256,
+        "not_converged": 0.0
+      },
+      {
+        "rule": "cố định λq=5",
+        "TRAIN_MAIN": 0.34653557829273296,
+        "TEST_MAIN": 0.3344506587438156,
+        "TRAIN_ALL": 0.42821670521283695,
+        "TEST_ALL": 0.4181552810170697,
+        "not_converged": 0.0
+      },
+      {
+        "rule": "cố định λq=24",
+        "TRAIN_MAIN": 0.346589587386876,
+        "TEST_MAIN": 0.33043535919099765,
+        "TRAIN_ALL": 0.45280209032168284,
+        "TEST_ALL": 0.43809354474044765,
+        "not_converged": 0.0
+      },
+      {
+        "rule": "EB theo case, sd=2, tâm 1",
+        "TRAIN_MAIN": 0.34910654526566726,
+        "TEST_MAIN": 0.33742562401188203,
+        "TRAIN_ALL": 0.4247730916310852,
+        "TEST_ALL": 0.4158137157605418,
+        "not_converged": 0.0
+      },
+      {
+        "rule": "cố định λq=4",
+        "TRAIN_MAIN": 0.35215479973140773,
+        "TEST_MAIN": 0.3407877900740685,
+        "TRAIN_ALL": 0.4281734161041546,
+        "TEST_ALL": 0.41915744150835543,
+        "not_converged": 0.0
+      },
+      {
+        "rule": "cố định λq=3",
+        "TRAIN_MAIN": 0.36352754684548716,
+        "TEST_MAIN": 0.35300302242966614,
+        "TRAIN_ALL": 0.43156760024780483,
+        "TEST_ALL": 0.4239512607226605,
+        "not_converged": 0.0
+      },
+      {
+        "rule": "EB theo case, sd=1, tâm 1",
+        "TRAIN_MAIN": 0.3783035462349226,
+        "TEST_MAIN": 0.3687001242406429,
+        "TRAIN_ALL": 0.43411255293957424,
+        "TEST_ALL": 0.428265108548758,
+        "not_converged": 0.0
+      },
+      {
+        "rule": "Huber + trimmed LOO-CV theo case (Rạng)",
+        "TRAIN_MAIN": 0.3897882961304433,
+        "TEST_MAIN": 0.37742650240380327,
+        "TRAIN_ALL": 0.4536689687386621,
+        "TEST_ALL": 0.4492154473255207,
+        "not_converged": 0.0
+      },
+      {
+        "rule": "EB theo case, không hyperprior",
+        "TRAIN_MAIN": 0.3985649909122157,
+        "TEST_MAIN": 0.359358531717274,
+        "TRAIN_ALL": 0.5089272757172869,
+        "TEST_ALL": 0.480693768656405,
+        "not_converged": 0.0
+      },
+      {
+        "rule": "EB theo case, sd=0.5, tâm 1",
+        "TRAIN_MAIN": 0.4272479270476982,
+        "TEST_MAIN": 0.41758450123127555,
+        "TRAIN_ALL": 0.4694330413934343,
+        "TEST_ALL": 0.46509893238916705,
+        "not_converged": 0.0
+      }
+    ]
+  },
+  "joint_best_on_train": {
+    "penalty": "K",
+    "fidelity": "Student-t ν=4",
+    "lam_scaled": 8.0,
+    "TRAIN_MAIN": 0.341438,
+    "same_as_greedy": true
+  },
+  "final": {
+    "penalty": "K",
+    "fidelity": "Student-t ν=4",
+    "nu": 4.0,
+    "rule": "EB theo case, sd=1, tâm TRAIN (8)",
+    "TRAIN_MAIN": 0.3387454579328527,
+    "TEST_MAIN": 0.32656697754580705,
+    "TRAIN_ALL": 0.43083677025578965,
+    "TEST_ALL": 0.4197754961896337
+  },
+  "final_minus_fixed_level": {
+    "fixed": "cố định λq=8",
+    "TRAIN_MAIN": {
+      "mean_diff": -0.0026924297521653063,
+      "se": 0.0009122732619928282,
+      "share_final_better": 0.55,
+      "n": 200
+    },
+    "TRAIN_ALL": {
+      "mean_diff": -0.0023820659942429883,
+      "se": 0.0007867556591145789,
+      "share_final_better": 0.47833333333333333,
+      "n": 600
+    },
+    "TEST_MAIN": {
+      "mean_diff": -0.0012560651899579827,
+      "se": 0.0006676568272146148,
+      "share_final_better": 0.57,
+      "n": 200
+    },
+    "TEST_ALL": {
+      "mean_diff": -0.0014356582407947774,
+      "se": 0.0006568679575473794,
+      "share_final_better": 0.5033333333333333,
+      "n": 600
+    }
+  },
+  "defaults_in_package": {
+    "penalty": "K",
+    "nu": 4.0,
+    "rule": "EB theo case",
+    "prior_centre": 8.0,
+    "prior_sd": 1.0
+  },
+  "seconds": 127.3
+}

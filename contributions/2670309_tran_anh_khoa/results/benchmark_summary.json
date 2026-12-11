@@ -1,0 +1,204 @@
+{
+  "calibrated_params": {
+    "sigma": 0.8,
+    "gradient": 4,
+    "bump_amp": 1.0,
+    "n_bumps": 3,
+    "ell": 0.3,
+    "n_out": 0,
+    "out_lo": 2.5,
+    "out_hi": 4.0,
+    "step": 0.0
+  },
+  "scenarios": {
+    "S1_calibrated": {
+      "sigma": 0.8,
+      "gradient": 4,
+      "bump_amp": 1.0,
+      "n_bumps": 3,
+      "ell": 0.3,
+      "n_out": 0,
+      "out_lo": 2.5,
+      "out_hi": 4.0,
+      "step": 0.0
+    },
+    "S2_calib_2out": {
+      "sigma": 0.8,
+      "gradient": 4,
+      "bump_amp": 1.0,
+      "n_bumps": 3,
+      "ell": 0.3,
+      "n_out": 2,
+      "out_lo": 2.5,
+      "out_hi": 4.0,
+      "step": 0.0
+    },
+    "S3_calib_5out": {
+      "sigma": 0.8,
+      "gradient": 4,
+      "bump_amp": 1.0,
+      "n_bumps": 3,
+      "ell": 0.3,
+      "n_out": 5,
+      "out_lo": 2.5,
+      "out_hi": 4.0,
+      "step": 0.0
+    },
+    "S4_low_noise": {
+      "sigma": 0.26666666666666666,
+      "gradient": 4,
+      "bump_amp": 1.0,
+      "n_bumps": 3,
+      "ell": 0.3,
+      "n_out": 2,
+      "out_lo": 2.5,
+      "out_hi": 4.0,
+      "step": 0.0
+    },
+    "S5_rough_signal": {
+      "sigma": 0.8,
+      "gradient": 4,
+      "bump_amp": 2.0,
+      "n_bumps": 3,
+      "ell": 0.1,
+      "n_out": 2,
+      "out_lo": 2.5,
+      "out_hi": 4.0,
+      "step": 0.0
+    },
+    "S6_true_step": {
+      "sigma": 0.8,
+      "gradient": 4,
+      "bump_amp": 1.0,
+      "n_bumps": 3,
+      "ell": 0.3,
+      "n_out": 2,
+      "out_lo": 2.5,
+      "out_hi": 4.0,
+      "step": 3.0
+    }
+  },
+  "n_simulations": 1200,
+  "reps": 2,
+  "train_graphs": 50,
+  "lambda_grid": [
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.35,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    5.0,
+    8.0,
+    12.0
+  ],
+  "delta_grid": [
+    0.25,
+    0.5,
+    1.0,
+    1.5
+  ],
+  "global_choice": {
+    "M1": {
+      "lam": 0.75,
+      "delta": null,
+      "train_rmse": 0.46978028414961803
+    },
+    "M1U": {
+      "lam": 0.75,
+      "delta": null,
+      "train_rmse": 0.4828814906764166
+    },
+    "M2": {
+      "lam": 1.0,
+      "delta": null,
+      "train_rmse": 0.46998672538654285
+    },
+    "M3": {
+      "lam": 0.5,
+      "delta": 1.0,
+      "train_rmse": 0.446323761016904
+    },
+    "M4": {
+      "lam": 0.5,
+      "delta": null,
+      "train_rmse": 0.5492087933988166
+    }
+  },
+  "sigma_hat_vs_true": {
+    "S1_calibrated": {
+      "true": 0.8,
+      "median_hat": 0.8016909400974893
+    },
+    "S2_calib_2out": {
+      "true": 0.8,
+      "median_hat": 0.8915880704200513
+    },
+    "S3_calib_5out": {
+      "true": 0.8,
+      "median_hat": 1.024844354524718
+    },
+    "S4_low_noise": {
+      "true": 0.26666666666666666,
+      "median_hat": 0.5101744800209755
+    },
+    "S5_rough_signal": {
+      "true": 0.8,
+      "median_hat": 0.919647195681973
+    },
+    "S6_true_step": {
+      "true": 0.8,
+      "median_hat": 1.1084950044348267
+    }
+  },
+  "paired_main": {
+    "M3:global vs M1:global": {
+      "n": 200,
+      "mean_diff": -0.021741103477287287,
+      "se": 0.003697927521657316,
+      "share_a_better": 0.63
+    },
+    "M3:global vs M2:global": {
+      "n": 200,
+      "mean_diff": -0.03764624966603289,
+      "se": 0.005074897712076236,
+      "share_a_better": 0.705
+    },
+    "M1:global vs M1U:global": {
+      "n": 200,
+      "mean_diff": -0.015313654008900904,
+      "se": 0.0020314255301201356,
+      "share_a_better": 0.71
+    },
+    "M1:global vs M1:gcv": {
+      "n": 200,
+      "mean_diff": -0.15038407861321199,
+      "se": 0.013983660382242408,
+      "share_a_better": 0.735
+    },
+    "M3:global vs M3:cv": {
+      "n": 200,
+      "mean_diff": -0.16718029018273736,
+      "se": 0.013532887847882705,
+      "share_a_better": 0.85
+    },
+    "M3:global vs M3:oracle": {
+      "n": 200,
+      "mean_diff": 0.03290315730259667,
+      "se": 0.0022212493191506736,
+      "share_a_better": 0.0
+    },
+    "M1:global vs RAW:raw": {
+      "n": 200,
+      "mean_diff": -0.5035633798547814,
+      "se": 0.013184824837913023,
+      "share_a_better": 1.0
+    }
+  },
+  "seconds": 94.4
+}

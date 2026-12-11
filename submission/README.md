@@ -1,8 +1,24 @@
-# Chuẩn bị bộ bài nộp cuối
+# Bộ bài nộp
 
-**Chưa có bộ bài nộp hoàn chỉnh trong thư mục này.** MSSV đại diện là 2670269 (case 20260070); nhóm còn cần chốt mô hình, tham số và nghiệm.
+**Bản đề xuất cho case tạm 20260003, không phải bộ nộp cho case chính thức.** Các file bên dưới được giữ nguyên từ lần chạy với MSSV 2470102 (Dương Lễ) và mô hình TK-GMRF ([bài làm](../contributions/2670371_thanhphan_hybrid/README.md)).
 
-Theo Mục II và VIII của [notebook modulo của nhóm](../contributions/2470102_duong_le/notebooks/Student_Graph_Signal_Assignment_MSSV_MODULO.ipynb), khi hoàn thiện cần có:
+**Case chính thức là 20260070, MSSV đại diện 2670269.** [Phần 1–2](../reports/README.md) và [notebook modulo của nhóm](../contributions/2470102_duong_le/notebooks/Student_Graph_Signal_Assignment_MSSV_MODULO.ipynb) đã cập nhật. Phần 3–4 và các đầu ra bên dưới chưa chạy lại cho case chính thức; không dùng CSV cũ để nộp cho 2670269.
+
+| File | Nội dung |
+|---|---|
+| [Student_Graph_Signal_Assignment.ipynb](Student_Graph_Signal_Assignment.ipynb) | Notebook đề (bản MSSV_MODULO) đã điền: sáu MSSV ở Mục III, thuyết minh đủ bốn phần ở Mục VI, code TK-GMRF độc lập và các kiểm tra ở Mục VII, xuất CSV ở Mục VIII. Đã chạy, có sẵn output |
+| [Graph_Signal_Experiments.ipynb](Graph_Signal_Experiments.ipynb) | Notebook thực nghiệm: chọn từng khâu trên TRAIN, so sánh trên TEST, kiểm tra trên số đo thật. Đã chạy, có sẵn output |
+| [submission_2470102.csv](submission_2470102.csv) | File dự đoán, 32 dòng, do Mục VIII của notebook chính xuất ra |
+| `public_cases.json` | Bản sao của [assignment/public_cases.json](../assignment/public_cases.json), đầu vào để chạy lại hai notebook |
+
+- **Khi chuyển gói sang case chính thức:** dùng 2670269 ở đầu `NHOM_MSSV` ở Mục III của notebook chính và ở cell đầu của notebook thực nghiệm; cập nhật thuyết minh, chạy lại và xuất CSV mới sau khi hoàn tất phần 3–4. Không chỉ đổi tên CSV cũ.
+- **Loader:** nhóm dùng MSSV_MODULO để gán case; loader của bản gốc không tra được MSSV thật trong danh sách 20260001–20260100 ([lưu ý tích hợp](../docs/INTEGRATION_NOTES.md)).
+- **Chạy lại:** hai notebook chỉ cần `public_cases.json` đặt cạnh và các thư viện trong [requirements.txt](../requirements.txt). Notebook thực nghiệm chạy khoảng 2 phút; khi nằm trong repo nó đối chiếu thêm với benchmark chung.
+- Code ở Mục VII cho cùng nghiệm với gói `hybrid_gsr` trên cả 100 case (lệch lớn nhất $1{,}2\cdot10^{-8}$).
+
+## Yêu cầu của đề
+
+Theo Mục II và VIII của [notebook modulo của nhóm](../contributions/2470102_duong_le/notebooks/Student_Graph_Signal_Assignment_MSSV_MODULO.ipynb), bộ nộp cần có:
 
 | File | Yêu cầu |
 |---|---|
